@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os escolhidos</title>
+<meta name="description" content="Site cristão em português que orienta quem se sente chamado a servir. Ajuda a pessoa a descobrir o próprio chamado com nove perguntas, traz dados e serviços de Sobral, do Ceará e do Brasil. Conta uma história em sete capítulos ilustrados, mostra nove problemas do nosso tempo com gráficos e fontes, doze grupos de pessoas a proteger, uma jornada de sete dias e uma biblioteca de ensinamentos resumidos com marca-texto. Visual ilustrado que vai da noite ao amanhecer, com pessoas levando lâmpadas. Tem uma ponte para o universo de ficção Realmetaverso.">
+<link rel="canonical" href="https://aldenirfilho.github.io/escolhidos-360x/chamado/">
+<meta property="og:title" content="Os escolhidos">
+<meta property="og:description" content="Descubra o seu chamado para servir, conheça os problemas do nosso tempo e comece por Sobral.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aldenirfilho.github.io/escolhidos-360x/chamado/">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Marcellus";src:url(fontes/marcellus.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Da noite ao dia (Romanos 13:12): cada faixa da página é mais clara que a anterior.
+   A paleta é a mesma nos dois temas, porque a passagem da noite ao dia é a ideia do site. */
+:root{color-scheme:light;--noite:#0e1a45;--mad:#2a3a86;--aurora:#ffd3bd;--dia:#fff;--sol:#ffcf3f;--ciano:#0b7f92;--ink:#14204a;--mut:#4d587d;--lin:#d5daea;
+--disp:Marcellus,"Trajan Pro",Georgia,serif;--txt:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noite);color:var(--ink);font:17px/1.55 var(--txt);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.claro :focus-visible{outline-color:var(--ciano)}
+.faixa{padding:clamp(44px,6vw,84px) max(16px,calc((100vw - 1180px)/2))}
+.intro{max-width:62ch;margin-top:14px;font-size:18px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--noite);color:#fff;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 max(12px,calc((100vw - 1180px)/2))}
+nav a{flex:none;padding:0 10px;min-height:52px;display:flex;align-items:center;text-decoration:none;font-size:16px}
+nav a:hover{text-decoration:underline}
+nav a:first-child{font:22px var(--disp);padding-left:4px;margin-right:auto}
+
+/* abertura */
+.abre{position:relative;color:#fff;background:linear-gradient(#0e1a45 0,#24327c 38%,#7a5b9e 62%,#f29a86 78%,#ffd68c 88%);overflow:hidden}
+.abre .t{position:relative;z-index:1;padding:clamp(34px,5vw,70px) max(16px,calc((100vw - 1180px)/2)) 0}
+.abre h1{font-size:clamp(38px,6.4vw,70px);max-width:15ch}
+.abre .t p{max-width:46ch;font-size:clamp(18px,2vw,21px);margin-top:16px}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.bt{border:0;border-radius:8px;min-height:48px;padding:10px 20px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;background:var(--sol);color:var(--ink)}
+.bt.v{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.cena{display:block;width:100%;height:clamp(200px,36vw,460px);margin-top:-10px}
+.lamp{opacity:.35;transition:opacity .6s}
+.lamp.on{opacity:1}
+
+/* chamado */
+.cham{background:var(--mad);color:#fff}
+.verbos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:36px}
+.verbos h3{font-size:clamp(27px,3vw,36px);color:var(--sol)}
+.verbos p{margin-top:10px}
+.verbos small{display:block;margin-top:10px;font-size:15px;color:#d5dcff}
+.nao{margin-top:42px;padding-top:26px;border-top:1px solid #6f7fcf;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}
+.nao h3{font-size:27px}
+.nao ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+
+/* descobrir */
+.desc{background:#40408c;color:#fff}
+.desc .painel{background:#fff;color:var(--ink);border-radius:4px 28px 4px 4px;margin-top:30px;padding:clamp(20px,3.4vw,40px);max-width:860px}
+.desc .conta{color:var(--mut)}
+.desc .painel h3{font-size:clamp(25px,3.2vw,34px);margin:8px 0 20px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.ops button{min-height:54px;padding:10px 16px;text-align:left;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.ops button:hover,.ops button[aria-pressed=true]{background:#ffe9a3}
+.fio{height:6px;background:var(--lin);margin-bottom:18px;border-radius:3px}.fio i{display:block;height:100%;background:var(--sol);border-radius:3px}
+.luzes{display:flex;flex-wrap:wrap;justify-content:center;background:var(--noite);color:#fff;border-radius:4px;margin:6px 0 24px;padding:8px 4px 14px;list-style:none}
+.luzes li{flex:0 0 clamp(82px,14%,110px);text-align:center;font-size:15px;line-height:1.25}.luzes svg{display:block;width:100%;height:auto}.luzes small{display:block;color:#ffe9a3;font-size:14px}
+.res{display:grid;gap:22px}.res h4{margin:0 0 6px;font:24px/1.15 var(--disp)}.res p+p{margin-top:6px}
+.res .passo{background:var(--sol);padding:18px 20px;border-radius:4px}
+.desc .aviso{margin-top:20px;font-size:16px;color:#e4e3ff;max-width:72ch}
+.outro{margin-top:44px;padding-top:28px;border-top:1px solid #8d8ccf;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}
+.outro h3{font-size:27px}.outro ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.outro blockquote{margin:18px 0 0;padding:16px 18px;background:#2f2f70;border-radius:4px}
+
+/* terra */
+.terra{background:#fff6ee}
+.terra .vista{display:block;width:100%;height:auto;margin-top:28px;border-radius:4px 28px 4px 4px}
+.agora{margin-top:22px;background:var(--sol);padding:18px 22px;border-radius:4px}.agora b{font:23px/1.2 var(--disp)}
+.nivel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px 44px;padding:32px 0;border-top:2px solid var(--ink);margin-top:36px}
+.nivel+.nivel{margin-top:0}
+.nivel>div>h3{font-size:clamp(34px,4.4vw,52px)}.nivel>div>p{margin-top:8px;max-width:34ch}
+.nivel ul{margin:0;padding:0;list-style:none}
+.nivel li{padding:0 0 20px;margin-bottom:20px;border-bottom:1px solid #e2c9b8}.nivel li:last-child{border:0;margin:0;padding:0}
+.nivel h4{margin:0 0 4px;font:23px/1.2 var(--disp)}
+.nivel small,.terra .barras small,.serv small{display:block;font-size:15px;color:#5b4a52;margin-top:6px}
+.nivel .faz{margin-top:8px;padding-left:14px;border-left:4px solid var(--sol)}
+.terra h3.sub{font-size:32px;margin-top:52px}
+.serv{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 44px}
+.serv li{border-top:1px solid #d9b9a6;padding:14px 0 18px}
+.serv b{font:22px/1.2 var(--disp)}.serv table{border-collapse:collapse;margin-top:6px;width:100%;font-size:16px}
+.serv td{padding:5px 10px 5px 0;vertical-align:top}.serv td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.serv td a{display:inline-block;padding:4px 0}
+.passos{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.passos li{border-top:6px solid #3f57c4;padding-top:10px}.passos b{display:block;font:23px/1.15 var(--disp)}.passos small{color:#5b4a52;font-size:15px}
+
+/* trama */
+.trama{background:#5a4889;color:#fff}
+.trilho{margin:30px 0 0;padding:0 0 6px;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(104px,1fr));overflow-x:auto;position:relative}
+.trilho button{width:100%;height:100%;border:0;background:none;color:#fff;padding:0 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:16px;line-height:1.25}
+.trilho i{display:block;width:calc(100% + 12px);margin:0 -6px;height:34px;background:linear-gradient(#b9aadf,#b9aadf) center/100% 2px no-repeat;position:relative}
+.trilho li:first-child i{background-position:100% 50%;background-size:50% 2px}.trilho li:last-child i{background-position:0 50%;background-size:50% 2px}
+.trilho i::after{content:"";box-sizing:border-box;position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#5a4889;border:2px solid #d9cef5}
+.trilho .foi i::after{background:var(--sol);border-color:var(--sol)}
+.trilho [aria-current] i::after{width:28px;height:28px;margin:-14px;background:var(--sol);border:4px solid #fff}
+.trilho [aria-current]{font-weight:700}
+.cap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:26px clamp(24px,4vw,52px);margin-top:22px;align-items:start}
+.cap .vida{grid-column:1;margin-top:0}.cap .h{grid-column:2;grid-row:1/span 2}.cap{grid-template-rows:auto 1fr}
+.cap svg{display:block;width:100%;height:auto;border-radius:4px 28px 4px 4px}
+.cap h3{font-size:clamp(27px,3.4vw,38px)}
+.cap .h p{margin-top:14px;font-size:18px;line-height:1.6;max-width:62ch}
+.vida{background:#fff;color:var(--ink);padding:20px 22px;margin-top:16px;border-radius:4px}
+.vida h4{margin:0 0 6px;font-size:17px}.vida p+h4,.vida p+p{margin-top:12px}
+.capn{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trama .nt{margin-top:26px;font-size:16px;color:#e9e2fb;max-width:72ch}
+
+/* números */
+.nums{background:#fff1e8;padding-block:clamp(36px,5vw,64px)}
+.cem{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px clamp(18px,3vw,36px)}
+.cem svg{display:block;width:100%;max-width:170px;height:auto}
+.cem b{display:block;font:34px/1.1 var(--disp);margin-top:10px}
+.cem p{margin-top:4px}.nums small{display:block;font-size:15px;color:#5b4a52;margin-top:6px}
+.barras{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,64px)}
+.barras h3{font-size:25px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.bar>span:last-child{display:flex;align-items:center;gap:8px}
+.bar i{display:block;height:18px;background:#3f57c4;border-radius:0 4px 4px 0}
+.absn{margin:44px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.absn li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid #d9b9a6;align-items:baseline}
+.absn b{font:27px/1.15 var(--disp)}
+
+/* pessoas */
+.pess{background:#ffe3d3}
+.quem{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.quem button{min-height:46px;border:2px solid var(--ink);background:none;border-radius:8px;padding:6px 13px;font-size:16px}
+.quem button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gcorpo{padding:4px 0 30px 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,48px)}
+.gcorpo h4{margin:0 0 6px;font-size:17px}.gcorpo ol{margin:0;padding-left:20px;display:grid;gap:7px}.gcorpo div>p+h4{margin-top:16px}
+.gcorpo .aj{grid-column:1/-1;background:var(--ink);color:#fff;padding:14px 18px;border-radius:4px}
+.p summary .g{width:44px;height:56px;grid-row:span 2}
+.liga a{display:inline-block;padding:6px 0;margin-right:16px}
+
+/* problemas */
+.prob{background:var(--aurora)}
+.lista{margin-top:30px;border-top:2px solid var(--ink)}
+details.p{border-bottom:2px solid var(--ink)}
+.p summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:4px 12px;padding:18px 0;align-items:center}
+.p summary::-webkit-details-marker{display:none}
+.p summary .e{font-size:30px;grid-row:span 2}
+.p summary h3{font-size:clamp(23px,2.8vw,31px)}
+.p summary p{grid-column:2;color:#4b3040}
+.p summary::after{content:"+";font:32px/1 var(--txt);grid-column:3;grid-row:1/span 2;text-align:center}
+.p[open] summary::after{content:"–"}
+.corpo{padding:6px 0 32px 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px clamp(24px,4vw,52px)}
+.corpo h4,.dlg h4{margin:0 0 8px;font-size:17px}
+.corpo ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.corpo .ja{margin-top:18px}
+.papel{background:#fff;border-radius:4px 28px 4px 4px;padding:22px clamp(16px,2.4vw,28px)}
+.papel dl{margin:0;display:grid;gap:14px}
+.papel dt{font:23px/1.1 var(--disp);color:#9b2f1f}
+.papel dd{margin:3px 0 0}
+.vers{margin-top:18px;padding-top:14px;border-top:1px solid var(--lin)}
+.hoje{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;background:var(--ink);color:#fff;padding:16px 20px;border-radius:4px}
+.hoje a{color:var(--sol)}
+.vid{display:block;border:0;background:none;padding:7px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.fon{grid-column:1/-1;font-size:15px;color:#5b3d4b}
+
+/* discernir */
+.disc{background:#fff}
+.disc ol{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 48px}
+.disc li{border-top:3px solid var(--ciano);padding-top:12px}
+.disc b{display:block;font:22px/1.2 var(--disp);margin-bottom:5px}
+.socorro{margin-top:36px;background:#e2f3f6;padding:20px 24px;border-radius:4px;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:baseline}
+.socorro strong{font:32px/1 var(--disp);margin-right:8px}
+
+/* jornada */
+.jor{background:var(--sol)}
+.dias{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+.dias label{display:grid;grid-template-columns:34px 7.5em minmax(0,1fr);gap:4px 16px;padding:14px 16px;background:#ffe189;cursor:pointer;align-items:start}
+.dias li:first-child label{border-radius:4px 28px 0 0}
+.dias label:has(:checked){background:#fff}
+.dias input,.lido input{width:26px;height:26px;margin:0;accent-color:var(--ink)}
+.dias b{font:22px/1.2 var(--disp)}
+.dias small{font-size:15px;color:#5a4a0d}
+.jor .pe{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.lnk{border:0;background:none;text-decoration:underline;min-height:44px;padding:0 4px}
+
+/* ensinos */
+.ens{background:#f3f8fb}
+.filtro{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.filtro input{flex:1 1 260px;min-height:48px;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:8px 14px;font-size:17px}
+.filtro button{min-height:48px;border:2px solid var(--ink);background:none;border-radius:8px;padding:6px 13px;font-size:16px}
+.filtro button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px 44px;padding:28px 0;border-top:1px solid #b8c6d8}
+.tr h3{font-size:28px}
+.tr>div>p{margin-top:8px;color:var(--mut)}
+.tr ul{margin:0;padding:0;list-style:none}
+.tr li button{width:100%;text-align:left;border:0;background:none;padding:12px 10px;border-bottom:1px solid #d3deea;display:block}
+.tr li:last-child button{border:0}
+.tr li button:hover{background:#fff}
+.tr li b{display:block;color:var(--ink);text-decoration:underline;text-decoration-color:#8fb9c6;text-underline-offset:4px}
+.tr li span{color:var(--mut);font-size:16px}
+.tr li small{display:block;font-size:15px;color:#8a2f1c;margin-top:2px}
+.tr li em{font-style:normal;font-size:15px;color:var(--ciano);font-weight:700}
+
+/* porta */
+.porta{background:#0a0d16;color:#ece4d0}
+.porta h2{color:#f2d38a}
+.pares{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid #5d4e2c}
+.pares li{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px 18px;padding:15px 0;border-bottom:1px solid #5d4e2c;align-items:center}
+.pares i{font-style:normal;color:#d9b25f;text-align:center;font-size:22px}
+.pares a{color:#f2d38a;font:21px/1.2 var(--disp)}
+.ponte{display:block;width:100%;height:auto;min-height:190px;margin-top:28px}
+.eloq{margin:26px 0 0;padding:0;list-style:none}
+.eloq li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:6px 32px;padding:16px 0;border-top:1px solid #5d4e2c}
+.eloq h3{font-size:22px;color:#f2d38a}.eloq b{color:#4fd8e8}.eloq p+p b{color:#ffd68c}.eloq li p:last-child b{color:#ffd68c}
+.porta .sub{font-size:28px;margin-top:44px;color:#f2d38a}
+.porta .bt{background:#d9b25f;color:#0a0d16;margin-top:28px}
+.porta .nt{margin-top:18px;font-size:16px;color:#bdb59f;max-width:70ch}
+footer{background:var(--noite);color:#d5dcff;font-size:16px}
+footer.faixa{padding-block:34px}
+footer p+p{margin-top:8px}
+
+/* leitor */
+dialog{border:0;padding:0;width:min(760px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(8,14,40,.65)}
+.barra{position:sticky;top:0;z-index:2;background:#0b1f3a;color:#fff;border-bottom:3px solid #00c2d1;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.barra button{min-width:44px;min-height:44px;border:2px solid transparent;border-radius:8px;background:#1c3658;color:#fff;font-weight:700}
+.barra [data-cor]{background:var(--c);color:#0b1f3a}
+.barra button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #00c2d1}
+#fechar{margin-left:auto;padding:0 14px;background:#ffc93c;color:#0b1f3a}
+.dlg{padding:26px clamp(18px,4vw,44px) 60px;font-size:calc(17px*var(--fs,1))}
+.dlg h2{font-size:clamp(28px,4vw,38px);max-width:none}
+.dlg .f{color:var(--mut);font-size:.9em;margin-top:8px}
+.dlg .fr{font-size:1.15em;margin:18px 0 26px}
+.tops{margin:0 0 26px;padding:0;list-style:none;border-top:1px solid var(--lin)}
+.tops button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--lin);background:none;padding:12px 6px}
+.tops small{display:block;font-size:.92em;color:var(--mut);margin-top:3px}
+.m1{background:#fff2a8!important}.m2{background:#c5f2f6!important}.m3{background:#ffd3d9!important}.m4{background:#d3f3cd!important}
+.cx{padding:18px 20px;border-radius:4px;margin-bottom:18px}
+.cx.a{background:var(--sol)}.cx.c{background:#e2f3f6}
+.cx ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.lido{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:700}
+@media(max-width:760px){
+.verbos,.nao,.outro,.nivel,.passos,.corpo,.tr,.cap,.gcorpo,.barras,.eloq li{grid-template-columns:minmax(0,1fr)}
+.corpo,.gcorpo{padding-left:0}.cap{grid-template-rows:none}.cap .h,.cap .vida{grid-column:1;grid-row:auto}.absn li{grid-template-columns:minmax(0,1fr)}.cem{grid-template-columns:repeat(2,minmax(0,1fr))}.cem svg{max-width:130px}.cem b{font-size:27px}.ponte{min-height:0}.trilho{grid-template-columns:repeat(7,112px)}.hoje{grid-template-columns:minmax(0,1fr)}
+.dias label{grid-template-columns:34px minmax(0,1fr)}.dias label>span{grid-column:2}
+.pares li{grid-template-columns:minmax(0,1fr)}.pares i{display:none}
+nav a:first-child{margin-right:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Seções"><a href="#inicio">Os escolhidos</a><a href="#chamado">O chamado</a><a href="#descobrir">Descobrir</a><a href="#trama">A trama</a><a href="#problemas">Problemas</a><a href="#pessoas">Quem proteger</a><a href="#terra">Sobral</a><a href="#discernir">Discernir</a><a href="#jornada">7 dias</a><a href="#ensinos">Ensinamentos</a><a href="#realmetaverso">Realmetaverso</a></nav>
+
+<header class="abre" id="inicio">
+<div class="t">
+<h1>Os escolhidos e os problemas a enfrentar</h1>
+<p>Guiados por Deus e por Jesus Cristo para proteger a humanidade, resgatar quem ficou para trás e promover um mundo mais justo e honrado.</p>
+<div class="bts"><a class="bt" href="#descobrir">Descobrir o meu chamado</a><a class="bt v" href="#terra">Começar por Sobral</a><a class="bt v" href="#jornada">Começar os 7 dias</a></div>
+</div>
+<svg class="cena" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Sete pessoas, entre adultos, crianças e um idoso, caminham por uma colina com lâmpadas acesas em direção ao amanhecer">
+<defs>
+<radialGradient id="g"><stop offset="0" stop-color="#fff6c9"/><stop offset=".25" stop-color="#ffd75e" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf3f" stop-opacity="0"/></radialGradient>
+<radialGradient id="s"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffe9a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffd68c" stop-opacity="0"/></radialGradient>
+<linearGradient id="m1" x1="0" x2="1"><stop offset="0" stop-color="#5a4a8c"/><stop offset="1" stop-color="#c77b8c"/></linearGradient>
+<linearGradient id="m2" x1="0" x2="1"><stop offset="0" stop-color="#2f3576"/><stop offset="1" stop-color="#7d5088"/></linearGradient>
+<linearGradient id="m3" x1="0" x2="1"><stop offset="0" stop-color="#121c4c"/><stop offset="1" stop-color="#2b2f6c"/></linearGradient>
+<g id="ad"><path d="M-15 0C-17-34-14-62-8-72C-4-79 5-79 9-72C16-60 17-32 18 0Z"/><circle cx="1" cy="-87" r="10.500"/><path d="M6-66L27-50" stroke="#0b1236" stroke-width="7" stroke-linecap="round"/></g>
+<g id="mu"><path d="M-20 0C-17-26-11-40-8-70C-4-77 5-77 9-70C12-42 19-26 23 0Z"/><path d="M-11-70C-15-98 13-104 13-84C13-76 10-72 9-68Z"/><path d="M6-64L27-50" stroke="#0b1236" stroke-width="7" stroke-linecap="round"/></g>
+<g id="cr"><path d="M-11 0C-12-22-9-38-5-43C-2-47 4-47 7-43C12-34 12-18 13 0Z"/><circle cx="1" cy="-54" r="8.500"/><path d="M4-40L20-38" stroke="#0b1236" stroke-width="5.500" stroke-linecap="round"/></g>
+<g id="la"><circle class="hal" r="46" fill="url(#g)"/><path d="M-6-4H6L8 10H-8Z" fill="#ffe28a"/><path d="M-5-4C-5-14 5-14 5-4" fill="none" stroke="#0b1236" stroke-width="2.500"/></g>
+</defs>
+<circle cx="1010" cy="232" r="230" fill="url(#s)"/><circle cx="1010" cy="238" r="40" fill="#fffbe6"/>
+<path d="M0 250C140 190 260 235 380 205C520 170 640 250 780 226C920 204 1060 262 1200 236V420H0Z" fill="url(#m1)"/>
+<path d="M0 300C70 296 90 296 96 296V262H120V244H142V296H158V226H184V296H200V254H232V296C420 262 600 312 760 280C930 248 1060 300 1200 276V420H0Z" fill="url(#m2)"/>
+<g fill="#ffd75e" opacity=".8"><path d="M164 236h5v7h-5zM174 252h5v7h-5zM208 264h5v7h-5zM126 254h5v7h-5zM219 276h5v7h-5z"/></g>
+<path d="M0 372C180 352 380 368 600 346C820 324 1010 336 1200 318V420H0Z" fill="url(#m3)"/>
+<g id="lamps"><g class="lamp" transform="translate(424 326)"><use href="#la"/></g><g class="lamp" transform="translate(497 330)"><use href="#la"/></g><g class="lamp" transform="translate(574 315)"><use href="#la"/></g><g class="lamp" transform="translate(667 311)"><use href="#la"/></g><g class="lamp" transform="translate(759 299)"><use href="#la"/></g><g class="lamp" transform="translate(828 304)"><use href="#la"/></g><g class="lamp" transform="translate(909 292)"><use href="#la"/></g></g>
+<g fill="#0b1236">
+<use href="#ad" transform="translate(395 365)"/><use href="#cr" transform="translate(475 360)"/><use href="#mu" transform="translate(545 354)"/>
+<use href="#ad" transform="translate(640 345) scale(.96 .9)"/><path d="M610 346L619 294" stroke="#0b1236" stroke-width="3.500" stroke-linecap="round"/>
+<use href="#mu" transform="translate(730 338)"/><use href="#cr" transform="translate(806 334)"/><use href="#ad" transform="translate(880 331)"/>
+</g>
+</svg>
+</header>
+
+<main>
+<section class="faixa cham" id="chamado">
+<h2>Escolhido é quem foi chamado para servir</h2>
+<p class="intro">Na Bíblia, ser escolhido não é um prêmio nem um sinal no corpo. É uma tarefa: “eu vos escolhi e vos designei para que vades e deis fruto” (João 15:16). O convite é aberto a quem quiser atendê-lo.</p>
+<div class="verbos">
+<div><h3>Proteger</h3><p>Ficar ao lado de quem não consegue se defender: a criança, o idoso, o doente, o enganado, o esquecido.</p><small>Isaías 1:17: aprender a fazer o bem e buscar a justiça.</small></div>
+<div><h3>Resgatar</h3><p>Abrir de novo a porta que se fechou: a conversa, o emprego, a saúde, a fé, a segunda chance.</p><small>Lucas 15:4: o pastor sai atrás da ovelha que falta.</small></div>
+<div><h3>Promover</h3><p>Construir o que é justo e honrado, em casa, no trabalho e na cidade, com humildade.</p><small>Miqueias 6:8: praticar a justiça, amar a misericórdia, andar humildemente com Deus.</small></div>
+</div>
+<div class="nao"><h3>O que o chamado não é</h3><ul>
+<li><b>Não é superioridade.</b> Quem quiser ser o maior, que sirva a todos (Marcos 10:43-45).</li>
+<li><b>Não é isolamento.</b> Andamos juntos e animamos uns aos outros (Hebreus 10:24-25).</li>
+<li><b>Não é licença para ter inimigos.</b> Jesus manda amar e orar por quem persegue (Mateus 5:44).</li>
+<li><b>Não é carregar o mundo sozinho.</b> Quem salva é Deus. A sua parte cabe no dia de hoje.</li>
+</ul></div>
+</section>
+
+<section class="faixa desc" id="descobrir">
+<h2>Descubra o seu chamado</h2>
+<p class="intro">“Pelos frutos os conhecereis” (Mateus 7:16). São nove perguntas sobre atitudes, em cerca de dois minutos. No fim, você vê onde a sua luz já aparece, por onde crescer e quem ajudar primeiro.</p>
+<div class="painel claro" id="painel" aria-live="polite"><p>Carregando as perguntas…</p></div>
+<p class="aviso">Isto é uma reflexão, não uma revelação nem um diagnóstico. Não existe resultado “não escolhido”, porque o convite é para todos. As respostas ficam só neste aparelho.</p>
+<div class="outro"><h3>Como reconhecer o chamado em outra pessoa</h3><div><ol>
+<li><b>Olhe os frutos, com tempo.</b> Atitudes repetidas valem mais que palavras, aparência, dom ou história triste.</li>
+<li><b>Convide para uma tarefa pequena.</b> A Bíblia pede que a pessoa seja provada antes de receber um encargo (1 Timóteo 3:10).</li>
+<li><b>Ouça a comunidade.</b> Os primeiros ajudantes da igreja foram pessoas de boa reputação, indicadas pelo grupo (Atos 6:3).</li>
+<li><b>Deixe a pessoa livre.</b> Ela pode dizer não. Ninguém tem o direito de declarar que outro não foi chamado.</li>
+</ol><blockquote><b>Um convite pronto:</b> “Vi como você cuidou daquela pessoa. Quero ajudar mais gente do nosso bairro. Faz isso comigo uma hora nesta semana?”</blockquote></div></div>
+</section>
+
+<section class="faixa trama" id="trama">
+<h2>A trama: a vigília das sete lâmpadas</h2>
+<p class="intro">Uma história de ficção em sete capítulos. Sete pessoas comuns acendem uma luz numa cidade às escuras. Cada capítulo traz uma prova e o que ela ensina para a vida real.</p>
+<ol class="trilho" id="trilho"></ol>
+<div id="cap" aria-live="polite"><p style="padding:20px 0">Carregando a história…</p></div>
+<p class="nt">Personagens inventados por Claude para este site. Os versículos aparecem em paráfrase curta. A trama é uma proposta para o Realmetaverso e ainda não faz parte oficial do universo.</p>
+</section>
+
+<section class="faixa prob claro" id="problemas">
+<h2>Os 9 problemas a enfrentar</h2>
+<p class="intro">Cada um traz o que os vídeos estudados preveem, o que já acontece e o papel dos escolhidos. As previsões são de quem as fez. Sobre o dia e a hora, a Bíblia diz que ninguém sabe (Mateus 24:36).</p>
+<div class="lista" id="lista"><p style="padding:20px 0">Carregando os problemas…</p></div>
+</section>
+
+<section class="faixa nums claro" id="numeros">
+<h2>O tamanho da tarefa, em números</h2>
+<p class="intro">Cada quadro tem 100 pontos. Os pontos cheios mostram quantos, em cada 100, vivem aquela situação.</p>
+<div class="cem" id="cem"></div><div class="barras" id="barras"></div><ul class="absn" id="absn"></ul>
+</section>
+
+<section class="faixa pess claro" id="pessoas">
+<h2>Quem proteger e ajudar</h2>
+<p class="intro">Doze grupos de pessoas que esses problemas atingem primeiro. Escolha um problema para ver quem ele fere, ou abra um grupo e comece por alguém que você conhece.</p>
+<div class="quem" id="quem" role="group" aria-label="Filtrar por problema"></div>
+<div class="lista" id="grupos"><p style="padding:20px 0">Carregando os grupos…</p></div>
+</section>
+
+<section class="faixa terra claro" id="terra">
+<h2>Começar por Sobral, chegar ao mundo</h2>
+<p class="intro">Jesus mandou os discípulos começarem por Jerusalém, seguirem pela Judeia e Samaria e irem até os confins da terra (Atos 1:8). Aqui, a ordem é Sobral, Ceará, Brasil e o mundo.</p>
+<svg class="vista" viewBox="0 0 1200 330" role="img" aria-label="Ilustração de Sobral ao amanhecer: a serra ao fundo, o arco da cidade, casas, igreja e o rio Acaraú, com pessoas levando lâmpadas pela margem">
+<defs><linearGradient id="cs" x2="0" y2="1"><stop stop-color="#8fb9e8"/><stop offset=".65" stop-color="#ffd9b8"/><stop offset="1" stop-color="#ffe9a3"/></linearGradient></defs>
+<path fill="url(#cs)" d="M0 0H1200V330H0Z"/><circle cx="905" cy="150" r="180" fill="url(#s)"/><circle cx="905" cy="152" r="34" fill="#fffbe6"/>
+<path d="M0 190C90 120 190 96 290 122C380 84 470 104 560 150C680 130 780 176 900 170C1010 160 1110 186 1200 176V330H0Z" fill="#9b86b8"/><path d="M0 220C160 176 320 190 480 204C700 190 940 214 1200 200V330H0Z" fill="#6f6aa6"/>
+<g fill="#4a3f7a"><path d="M40 262V206L82 184L124 206V262ZM134 262V194H204V262ZM214 262V212L250 192L286 212V262ZM760 262V202L804 178L848 202V262ZM858 262V214H930V262ZM1040 262V206L1082 184L1124 206V262ZM1134 262V196H1200V262Z"/>
+<path d="M330 262V178L356 156V128H352V122H356V114H362V122H366V128H362V156L388 178V262Z" fill="#3b2f6b"/></g>
+<path d="M560 262V128H552V116H708V128H700V262H664V196A34 38 0 0 0 596 196V262ZM612 116V96H648V116Z" fill="#f7efe2" stroke="#4a3f7a" stroke-width="3"/><path d="M630 96V74M622 82H638" stroke="#4a3f7a" stroke-width="4"/>
+<g fill="#ffd75e"><path d="M74 218h16v18h-16zM156 212h12v16h-12zM180 212h12v16h-12zM242 222h16v18h-16zM796 214h16v18h-16zM876 228h12v16h-12zM902 228h12v16h-12zM1074 218h16v18h-16zM1156 214h12v16h-12zM352 196h14v24h-14z"/></g>
+<path d="M0 258C240 250 460 268 700 256S1080 252 1200 260V330H0Z" fill="#2b2f6c"/><path d="M0 330V306C180 292 380 316 600 304S1010 292 1200 308V330Z" fill="#4c86b8"/>
+<g><use href="#la" transform="translate(436 248) scale(.8)"/><use href="#la" transform="translate(496 254) scale(.8)"/><use href="#la" transform="translate(775 248) scale(.8)"/><use href="#la" transform="translate(987 250) scale(.8)"/></g>
+<g fill="#0b1236"><use href="#mu" transform="translate(414 290) scale(.85)"/><use href="#cr" transform="translate(480 288) scale(.85)"/><use href="#ad" transform="translate(750 288) scale(.85)"/><use href="#mu" transform="translate(964 290) scale(.85)"/></g></svg>
+<div class="agora" id="agora" hidden></div>
+<div id="niveis"><p style="padding:20px 0">Carregando os dados…</p></div>
+<div class="barras" id="compara"></div>
+<p class="intro" id="faltam"></p>
+<h3 class="sub">Do seu portão ao mundo</h3><ol class="passos" id="passos"></ol>
+<h3 class="sub">Onde ajudar e pedir ajuda em Sobral</h3>
+<p class="intro">Emergência: SAMU 192, Polícia 190, Bombeiros 193, Defesa Civil 199. Apoio emocional: CVV 188. Ligue antes de ir, porque endereço e horário podem mudar, ainda mais no fim de ano.</p>
+<ul class="serv" id="serv"></ul>
+</section>
+
+<section class="faixa disc claro" id="discernir">
+<h2>Antes de seguir uma mensagem, passe por 5 perguntas</h2>
+<p class="intro">“Não creiais em todo espírito, mas provai” (1 João 4:1). Vale para vídeo, pastor, amigo, inteligência artificial e também para este site.</p>
+<ol>
+<li><b>Está na Bíblia ou só no vídeo?</b>Procure o texto e leia o capítulo inteiro, não a frase solta.</li>
+<li><b>Serviria para qualquer pessoa?</b>“Você é diferente e foi incompreendido” descreve quase todo mundo. Não é prova de recado pessoal.</li>
+<li><b>Pede dinheiro, segredo ou pressa?</b>Se pede, pare. Converse com alguém de confiança antes de responder.</li>
+<li><b>Afasta você de quem o ama?</b>Decisão sobre família, igreja ou tratamento não se toma por causa de um vídeo.</li>
+<li><b>Que fruto isso dá?</b>Amor, paz, paciência e domínio próprio (Gálatas 5:22-23), ou medo, raiva e orgulho?</li>
+</ol>
+<div class="socorro"><p><strong>188</strong>CVV: apoio emocional, 24 horas, ligação gratuita</p><p><strong>192</strong>SAMU: dor no peito, falta de ar, risco de vida</p><p><strong>180</strong>Violência contra a mulher</p><p>Orar e procurar ajuda cabem no mesmo dia.</p></div>
+</section>
+
+<section class="faixa jor claro" id="jornada">
+<h2>7 dias para acender a sua lâmpada</h2>
+<p class="intro">“Vós sois a luz do mundo” (Mateus 5:14). Uma ação curta por dia. A cada dia marcado, uma lâmpada brilha mais forte na colina do início da página.</p>
+<ol class="dias" id="dias"></ol>
+<div class="pe"><p id="placar" role="status"></p><a href="#inicio">Ver as lâmpadas</a><button class="lnk" id="zerar" type="button">Recomeçar os 7 dias</button></div>
+</section>
+
+<section class="faixa ens claro" id="ensinos">
+<h2>Ensinamentos dos vídeos, com discernimento</h2>
+<p class="intro">Cada resumo mostra o que o vídeo diz, o que é Bíblia, o que é opinião e uma ação para hoje. Abra um texto para ler e marcar com cores.</p>
+<div class="filtro"><input id="busca" type="search" placeholder="Buscar: dom, perdão, anjos…" aria-label="Buscar ensinamento"><button type="button" id="nlidos" aria-pressed="false">Só os não lidos</button></div>
+<div id="trilhas"><p>Carregando os ensinamentos…</p></div>
+</section>
+
+<section class="faixa porta" id="realmetaverso">
+<h2>A porta para o Realmetaverso</h2>
+<p class="intro">O Realmetaverso é o universo de ficção do Projeto 360X. Lá, a missão é “salvar, não combater”. É por essa frase que os escolhidos entram na história: eles são a gente comum que leva a luz de casa em casa.</p>
+<svg class="ponte" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Uma ponte liga a fortaleza dourada do Realmetaverso, à esquerda, a uma cidade real ao amanhecer, à direita; pessoas com lâmpadas a atravessam">
+<defs><linearGradient id="cp" x1="0" x2="1"><stop offset="0" stop-color="#0a0d16"/><stop offset=".45" stop-color="#1b2352"/><stop offset=".75" stop-color="#a5688f"/><stop offset="1" stop-color="#ffd68c"/></linearGradient></defs>
+<path fill="url(#cp)" d="M0 0H1200V330H0Z"/><circle cx="1090" cy="190" r="170" fill="url(#s)"/>
+<g fill="none" stroke="#d9b25f" stroke-width="2.500"><path d="M60 330V150H100V120H130V150H170V80L200 40L230 80V150H270V120H300V150H340V330M170 150H230M185 330V250A15 18 0 0 1 215 250V330"/><circle cx="200" cy="105" r="13" stroke="#4fd8e8"/></g>
+<g fill="#4fd8e8"><path d="M85 190h6v12h-6zM115 215h6v12h-6zM280 190h6v12h-6zM312 220h6v12h-6z"/></g>
+<path d="M880 330V210L920 180L960 210V330ZM970 330V170H1030V330ZM1040 330V225L1085 190L1130 225V330ZM1140 330V200H1200V330Z" fill="#3a2f63"/><g fill="#ffe28a"><path d="M912 232h16v20h-16zM986 190h10v14h-10zM1006 190h10v14h-10zM986 220h10v14h-10zM1077 244h16v20h-16zM1160 226h12v16h-12z"/></g>
+<path d="M340 292C520 236 700 236 880 292V306C700 250 520 250 340 306Z" fill="#0b1236"/><path d="M430 280V330M520 262V330M610 256V330M700 262V330M790 280V330" stroke="#0b1236" stroke-width="7"/>
+<g><use href="#la" transform="translate(459 233)"/><use href="#la" transform="translate(556 219)"/><use href="#la" transform="translate(642 215)"/><use href="#la" transform="translate(739 226)"/></g>
+<g fill="#0b1236"><use href="#mu" transform="translate(430 272)"/><use href="#cr" transform="translate(536 257)"/><use href="#ad" transform="translate(613 254)"/><use href="#mu" transform="translate(710 265)"/></g></svg>
+<ul class="eloq" id="eloq"></ul>
+<h3 class="sub">Cada problema tem um lugar na saga</h3>
+<ul class="pares" id="pares"></ul>
+<a class="bt" href="https://aldenirfilho.github.io/realmetaverso/codice/">Entrar no Realmetaverso</a>
+<p class="nt">Magia, leis, tribunais e profecias valem só dentro da obra. A fé em Deus e em Jesus Cristo, o cuidado com as pessoas e as orientações desta página são para a vida real.</p>
+</section>
+</main>
+<footer class="faixa"><p>Os escolhidos, Projeto 360X. Redação e organização com ajuda do Claude, uma inteligência artificial. Telefones e endereços vieram das fontes citadas; confirme antes de ir. <a href="../" style="color:inherit">Voltar ao Escolhidos 360X</a>.</p><p>Os versículos estão resumidos ou citados em trechos curtos; leia o texto completo na sua Bíblia. Este site não pede dinheiro nem dados pessoais.</p><p id="salvo" role="status"></p></footer>
+
+<dialog id="leitor" aria-labelledby="dt" class="claro">
+<div class="barra" role="toolbar" aria-label="Ferramentas de leitura">
+<button type="button" data-cor="1" style="--c:#ffe34d" aria-label="Marcar em amarelo" aria-pressed="true">🖍️</button><button type="button" data-cor="2" style="--c:#59dbe6" aria-label="Marcar em ciano" aria-pressed="false">🖍️</button><button type="button" data-cor="3" style="--c:#ff9aa8" aria-label="Marcar em rosa" aria-pressed="false">🖍️</button><button type="button" data-cor="4" style="--c:#97e08a" aria-label="Marcar em verde" aria-pressed="false">🖍️</button><button type="button" data-cor="0" style="--c:#fff" aria-label="Borracha" aria-pressed="false">🧽</button>
+<button type="button" id="fmenos" aria-label="Diminuir a letra">A−</button><button type="button" id="fmais" aria-label="Aumentar a letra">A+</button><button type="button" id="fechar">Fechar</button>
+</div>
+<div class="dlg" id="dlg"></div>
+</dialog>
+
+<script>
+{
+const $=(q,p=document)=>p.querySelector(q),$$=(q,p=document)=>[...p.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const url=u=>/^https:\/\//.test(u)?esc(u):'#realmetaverso';
+
+let E=null,TR=null;
+/* ── o que a pessoa marca: S[chave]=valor; 0 significa desmarcado ── */
+const CH='escolhidos-v1';let S={},sujo={},grava=null,ocup=false;
+try{S=JSON.parse(localStorage.getItem(CH))||{}}catch(e){}
+const local=()=>{try{localStorage.setItem(CH,JSON.stringify(S));return true}catch(e){return false}};
+const aviso=t=>{$('#salvo').textContent=t};
+function poe(k,v){S[k]=v;sujo[k]=v;local();envia()}
+async function envia(){
+  if(!grava||ocup||!Object.keys(sujo).length)return;
+  ocup=true;const lote=sujo;sujo={};
+  try{await grava(lote);aviso('Suas marcas estão salvas na sua conta. Só você as vê.')}
+  catch(e){sujo={...lote,...sujo};ocup=false;aviso('Não foi possível salvar na conta agora. Suas marcas estão neste aparelho.');return}
+  ocup=false;envia();
+}
+function conta(){aviso('Suas marcas ficam salvas só neste aparelho.')}
+
+/* ── 7 dias ── */
+const DIAS=[
+['Agradecer','Ore 5 minutos. Agradeça por três pessoas, pelo nome.','1 Tessalonicenses 5:18'],
+['Escutar','Ouça alguém por 10 minutos, sem dar conselho.','Tiago 1:19'],
+['Perdoar','Entregue uma mágoa a Deus. Perdoar não obriga a voltar a conviver com quem fere.','Efésios 4:32'],
+['Proteger','Ensine a um idoso ou a um jovem um cuidado contra golpes.','Provérbios 14:15'],
+['Repartir','Dê um alimento, uma carona ou meia hora do seu tempo.','Hebreus 13:16'],
+['Falar a verdade','Confira uma notícia antes de repassar e corrija uma que você já repassou.','Efésios 4:25'],
+['Descansar e caminhar junto','Descanse sem culpa e convide alguém para seguir com você nos próximos 7 dias.','Marcos 6:31']];
+$('#dias').innerHTML=DIAS.map((d,i)=>`<li><label><input type="checkbox" id="dia${i+1}" data-dia="${i+1}"><b>Dia ${i+1}</b><span><b>${d[0]}</b><br>${d[1]} <small>${d[2]}</small></span></label></li>`).join('');
+$('#dias').addEventListener('change',e=>{poe('dia-'+e.target.dataset.dia,e.target.checked?1:0);pinta()});
+$('#zerar').addEventListener('click',()=>{DIAS.forEach((d,i)=>{if(S['dia-'+(i+1)])poe('dia-'+(i+1),0)});pinta()});
+function pinta(){
+  let n=0;const L=$$('#lamps .lamp');
+  DIAS.forEach((d,i)=>{const on=!!S['dia-'+(i+1)];n+=on;$('#dia'+(i+1)).checked=on;L[i].classList.toggle('on',on)});
+  $('#placar').textContent=n===7?'As 7 lâmpadas estão acesas. Agora acompanhe alguém nos próximos 7 dias.':n+' de 7 lâmpadas acesas.';
+  $('#zerar').hidden=!n;
+  if(E)listaEns();
+  if(TR)trilho();
+}
+
+/* ── problemas ── */
+function problemas(P){
+  $('#lista').innerHTML=P.map((p,i)=>`<details class="p" id="p-${esc(p.id)}"${i?'':' open'}><summary><span class="e" aria-hidden="true">${esc(p.e)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.quadro)}</p></summary>
+<div class="corpo"><div><h4>O que os vídeos dizem</h4><ul>${p.dizem.map(d=>`<li><b>${esc(d.quem)}:</b> ${esc(d.diz)}</li>`).join('')}</ul><div class="ja"><h4>O que já acontece</h4><p>${esc(p.ja)}</p></div></div>
+<div class="papel"><dl><div><dt>Proteger</dt><dd>${esc(p.proteger)}</dd></div><div><dt>Resgatar</dt><dd>${esc(p.resgatar)}</dd></div><div><dt>Promover</dt><dd>${esc(p.promover)}</dd></div></dl><p class="vers"><b>${esc(p.ref)}.</b> ${esc(p.versiculo)}</p></div>
+<div class="hoje"><p><b>Faça hoje:</b> ${esc(p.hoje)}</p><a href="${url(p.realmeta.url)}">Na saga: ${esc(p.realmeta.nome)}</a></div>
+<p class="fon liga" data-liga="${esc(p.id)}"></p>${p.textos.length?`<p class="fon">Vídeos estudados: ${p.textos.map(t=>`<button type="button" class="vid" data-abre="${esc(t.id)}">${esc(t.titulo)}</button>`).join('')}</p>`:''}</div></details>`).join('');
+  $('#pares').innerHTML=P.map(p=>`<li><div><a href="${url(p.realmeta.url)}">${esc(p.realmeta.nome)}</a><p>${esc(p.realmeta.ideia)}</p></div><i aria-hidden="true">⟷</i><p><b>${esc(p.nome)}.</b> ${esc(p.hoje)}</p></li>`).join('');
+}
+
+/* ── a trama: sete cenas desenhadas com as mesmas figuras da abertura ── */
+const N='#0b1236',us=(k,x,y,e=1)=>`<use href="#${k}" fill="${N}" transform="translate(${x} ${y}) scale(${e})"/>`,
+luz=(x,y,e=1)=>`<use href="#la" transform="translate(${x} ${y}) scale(${e})"/>`,
+gente=(k,x,y,e=1)=>luz(x+(k==='cr'?22:30)*e,y-(k==='cr'?36:42)*e,.9*e)+us(k,x,y,e),
+casa=(x,y,l,a,c,j)=>`<path d="M${x} ${y}V${y-a}L${x+l/2} ${y-a-l*.38}L${x+l} ${y-a}V${y}Z" fill="${c}"/>`+(j?`<path d="M${x+l*.36} ${y-a*.72}h${l*.28}v${a*.34}h-${l*.28}z" fill="${j}"/>`:''),
+chao=(y,c)=>`<path d="M0 ${y}C180 ${y-16} 420 ${y+12} 640 ${y-8}V400H0Z" fill="${c}"/>`,
+ceu=(i,a,b,c)=>`<defs><linearGradient id="c${i}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path fill="url(#c${i})" d="M0 0H640V400H0Z"/>`,
+estr='<g fill="#dfe6ff"><circle cx="70" cy="50" r="2"/><circle cx="160" cy="88" r="1.500"/><circle cx="250" cy="38" r="2"/><circle cx="395" cy="70" r="1.500"/><circle cx="480" cy="34" r="2"/><circle cx="585" cy="82" r="2"/></g>';
+const CENA=[
+['Uma mulher atravessa a rua escura com uma lamparina; só a porta da casa dela está acesa',()=>ceu(1,'#070d2b','#14205a','#25317a')+estr+casa(20,330,130,110,'#0f1845')+casa(170,330,110,140,'#121c50','#1a255f')+casa(400,330,120,105,'#0f1845','#1a255f')+casa(530,330,130,130,'#121c50','#1a255f')+chao(330,'#0a1138')+'<path d="M66 330V266H100V330Z" fill="#ffd75e"/><path d="M66 330L100 330L170 392H40Z" fill="#ffd75e" opacity=".28"/>'+luz(338,308,1.9)+gente('mu',300,376,1.5)],
+['Um menino olha o celular, que projeta uma coroa de luz; a avó chega com uma lamparina',()=>ceu(2,'#0c1440','#1f2968','#2c3580')+'<path d="M390 60h170v130H390Z" fill="#070d2b" stroke="#48539c" stroke-width="6"/><path d="M475 60v130M390 125h170" stroke="#48539c" stroke-width="5"/><circle cx="430" cy="92" r="2" fill="#fff"/><circle cx="520" cy="150" r="2" fill="#fff"/>'+chao(345,'#131b4f')+'<path d="M207 268L120 60H262Z" fill="#4fd8e8" opacity=".16"/><path d="M142 124L134 76L160 98L182 62L204 98L230 76L222 124Z" fill="none" stroke="#7ce6f2" stroke-width="5" stroke-linejoin="round"/>'+us('cr',168,370,2.3)+'<path d="M206 262h16v28h-16z" fill="#9af0fa"/>'+gente('mu',430,372,1.75)],
+['Sete pessoas com lâmpadas caminham juntas por uma estrada',()=>ceu(3,'#111a50','#3a3a86','#7d5a9c')+estr+'<path d="M0 270C140 200 260 250 380 214C480 186 560 220 640 200V400H0Z" fill="#2f3576"/><path d="M0 320C200 290 430 310 640 270V400H0Z" fill="#1a2358"/><path d="M0 400C160 340 420 345 640 296V322C460 372 330 380 260 400Z" fill="#5d5aa3"/>'+[['ad',66,376,1.15],['cr',150,368,1.1],['mu',222,366,1.1],['ad',312,356,1.05],['mu',396,346,1],['ad',474,335,.95],['mu',548,322,.9]].map(g=>gente(...g)).join('')],
+['Um vendedor oferece lâmpadas douradas numa barraca em frente à igreja; ao lado, duas pessoas dão luz de graça',()=>ceu(4,'#2b2f6c','#6d5595','#c77b8c')+'<path d="M250 330V170L300 130V84H290V74H300V60H310V74H320V84H310V130L360 170V330Z" fill="#3b2f6b"/><path d="M288 330V262A17 20 0 0 1 322 262V330Z" fill="#1c1a48"/><circle cx="305" cy="196" r="14" fill="#8f79bd"/>'+chao(330,'#241f55')+us('ad',122,372,.92)+'<path d="M40 246H216L230 276H26Z" fill="#d9b25f"/><path d="M40 276V372M216 276V372" stroke="#0b1236" stroke-width="6"/><path d="M26 318H230V372H26Z" fill="#8c2f3f"/><g fill="#ffe28a" stroke="#8a6420" stroke-width="2"><path d="M50 296h18l4 22H46zM92 296h18l4 22H88zM150 296h18l4 22h-26zM190 296h18l4 22h-26z"/></g>'+us('mu',282,380,1.1)+us('ad',334,382,1.05)+us('cr',378,384,1.1)+gente('mu',462,378,1.4)+gente('ad',552,372,1.35)],
+['Sob a chuva, duas pessoas num barco com uma lâmpada se aproximam de alguém no telhado',()=>ceu(5,'#1a2150','#3c4a7d','#66759c')+'<path d="'+Array.from({length:46},(_,i)=>`M${i*97%640} ${i*53%270}l-9 30`).join('')+'" stroke="#a9b9dd" stroke-width="2" opacity=".6"/>'+casa(390,360,190,96,'#29285c')+us('ad',485,196,.95)+casa(40,360,110,40,'#29285c')+'<path d="M0 300C80 288 140 312 220 300S380 288 460 302S580 290 640 300V400H0Z" fill="#33548c"/><path d="M0 344C90 332 160 356 240 344S400 332 480 346S590 336 640 342V400H0Z" fill="#274476"/>'+us('ad',214,326,1.15)+gente('mu',276,326,1.15)+'<path d="M150 312H352L326 352H180Z" fill="#6b3f2c"/><path d="M196 262L136 366" stroke="#0b1236" stroke-width="5" stroke-linecap="round"/><path d="M116 370C170 358 230 382 300 368S380 362 410 370" fill="none" stroke="#7ea0cf" stroke-width="3"/>'],
+['Num prédio com janelas azuis de tela, uma porta se abre e crianças saem para um pátio iluminado',()=>ceu(6,'#5a4a8c','#c77b8c','#f7b58d')+'<path d="M40 340V60H330V340Z" fill="#231f58"/><g fill="#4fd8e8">'+[0,1,2].map(l=>[0,1,2,3].map(c=>`<path d="M${66+c*64} ${84+l*58}h36v34h-36z" opacity="${(l+c)%3?.9:.25}"/>`).join('')).join('')+'</g>'+chao(338,'#6d4a72')+'<path d="M154 344V266H216V344Z" fill="#ffe28a"/><path d="M216 266L246 280V358L216 344Z" fill="#171544"/><path d="M154 344H216L330 398H120Z" fill="#ffe28a" opacity=".45"/>'+us('cr',190,344,1.05)+us('cr',268,372,1.3)+us('cr',344,366,1.25)+gente('ad',444,372,1.4)+gente('mu',540,368,1.4)],
+['Ao amanhecer, uma rua com uma lâmpada em cada janela, menos na última casa',()=>ceu(7,'#8fb9e8','#ffd9b8','#ffe9a3')+'<circle cx="320" cy="250" r="190" fill="url(#s)"/><circle cx="320" cy="252" r="38" fill="#fffbe6"/><path d="M0 268C140 220 230 262 330 240C440 216 540 250 640 226V400H0Z" fill="#c79bb4"/>'+casa(8,340,92,88,'#4a3f7a','#ffd75e')+casa(108,340,80,104,'#5a4a8c','#ffd75e')+casa(196,340,74,82,'#4a3f7a','#ffd75e')+casa(376,340,74,82,'#4a3f7a','#ffd75e')+casa(458,340,80,104,'#5a4a8c','#ffd75e')+casa(546,340,92,88,'#4a3f7a','#2a2450')+chao(342,'#2b2f6c')+[[54,292],[148,283],[233,295],[413,295],[498,283]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="44" fill="url(#g)" opacity=".7"/>`).join('')+us('ad',262,384,1.15)+us('cr',314,386,1.2)+gente('mu',356,384,1.25)]];
+let ci=0;
+function trilho(){$('#trilho').innerHTML=TR.caps.map((c,i)=>`<li><button type="button" data-c="${i}"${S['cap-'+i]?' class="foi"':''}${i===ci?' aria-current="step"':''}><i aria-hidden="true"></i>${i+1}. ${esc(c.nome)}</button></li>`).join('')}
+function cap(i,foco){
+  ci=i;const c=TR.caps[i],[alt,des]=CENA[i],u=TR.caps.length-1;trilho();
+  $('#cap').innerHTML=`<div class="cap"><svg viewBox="0 0 640 400" role="img" aria-label="${esc(alt)}">${des()}</svg>
+<div class="h"><h3 tabindex="-1">Capítulo ${i+1}: ${esc(c.nome)}</h3>${c.hist.map(p=>`<p>${esc(p)}</p>`).join('')}
+<div class="capn">${i<u?`<button type="button" class="bt" data-vai="${i+1}">Ler o capítulo ${i+2}</button>`:'<a class="bt" href="#pessoas">Escolher quem proteger</a>'}${i?`<button type="button" class="bt v" data-vai="${i-1}">Voltar ao ${i}</button>`:''}</div></div>
+<div class="vida"><h4>A prova: ${esc(c.prova)}</h4><p>${esc(c.vida)}</p><p><b>${esc(c.ref)}.</b> ${esc(c.vers)}</p><p>No Realmetaverso: <a href="${url(c.elo.url)}">${esc(c.elo.nome)}</a>. ${esc(c.elo.ideia)}</p></div></div>`;
+  if(foco){const t=$('#trilho'),b=$('[aria-current]',t);t.scrollLeft=b.offsetLeft-t.clientWidth/2+b.offsetWidth/2;$('#trilho').scrollIntoView({block:'start'});$('#cap h3').focus({preventScroll:true})}
+}
+$('#trilho').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)cap(+b.dataset.c,true)});
+$('#cap').addEventListener('click',e=>{const b=e.target.closest('[data-vai]');if(!b){if(e.target.closest('a.bt'))poe('cap-'+ci,1);return}const v=+b.dataset.vai;if(v>ci)poe('cap-'+ci,1);cap(v,true)});
+
+const barra=g=>{const m=Math.max(...g.b.map(b=>b[1]));return `<div><h3>${esc(g.t)}</h3><small>${esc(g.s)}</small>${g.b.map(b=>`<div class="bar" title="${esc(b[0])}: ${br(b[1])} em cada 100"><span>${esc(b[0])}</span><span><i style="width:${b[1]/m*82}%"></i>${br(b[1])}</span></div>`).join('')}<small>Fonte: ${esc(g.f)}</small></div>`};
+/* ── números: 100 pontos por quadro, uma cor só ── */
+const br=n=>String(n).replace('.',',');
+function numeros(n){
+  const fonte=x=>`<small>Fonte: <a href="${url(x.u)}">${esc(x.f)}</a></small>`;
+  $('#cem').innerHTML=n.cem.map(x=>`<div><svg viewBox="0 0 100 100" role="img" aria-label="${br(x.v)} em cada 100 ${esc(x.t)}"><title>${br(x.v)} em cada 100 ${esc(x.t)}</title>${Array.from({length:100},(_,i)=>`<circle cx="${i%10*10+5}" cy="${(i/10|0)*10+5}" r="4" fill="${i<Math.round(x.v)?'#3f57c4':'#ecd3c4'}"/>`).join('')}</svg><b>${br(x.v)} em 100</b><p>${esc(x.t)}</p><small>${esc(x.n)}</small>${fonte(x)}</div>`).join('');
+  $('#barras').innerHTML=n.graf.map(barra).join('');
+  $('#absn').innerHTML=n.abs.map(x=>`<li><b>${esc(x.v)}</b><div><p>${esc(x.t)}</p>${fonte(x)}</div></li>`).join('');
+}
+
+/* ── descobrir o chamado: as respostas ficam só no aparelho, fora do que vai para a conta ── */
+const CQ='escolhidos-chamado';let DQ=null,RQ=[];
+const guardaQ=()=>{try{RQ.length?localStorage.setItem(CQ,JSON.stringify(RQ)):localStorage.removeItem(CQ)}catch(e){}};
+function pergunta(i,foco){
+  const n=DQ.frutos.length,tot=n+2,f=DQ.frutos[i],q=f?f.q:i===n?DQ.quem.q:DQ.tem.q;
+  const ops=f?DQ.grau.map((t,k)=>[k,t]):(i===n?DQ.quem:DQ.tem).o;
+  $('#painel').innerHTML=`<div class="fio" aria-hidden="true"><i style="width:${i/tot*100}%"></i></div><p class="conta">Pergunta ${i+1} de ${tot}</p><h3 tabindex="-1">${esc(q)}</h3><div class="ops">${ops.map(o=>`<button type="button" data-r="${esc(o[0])}" aria-pressed="${String(RQ[i])===String(o[0])}">${esc(o[1])}</button>`).join('')}</div>${i?'<button type="button" class="lnk" data-volta style="margin-top:14px">Voltar uma pergunta</button>':''}`;
+  $('#painel').dataset.i=i;if(foco)$('#painel h3').focus({preventScroll:true});
+}
+function resultado(foco){
+  const F=DQ.frutos.map((f,i)=>({...f,v:+RQ[i]})),n=F.length,ord=[...F].sort((a,b)=>b.v-a.v),fortes=ord.filter(f=>f.v>=2).slice(0,2),cres=ord[n-1];
+  const gr=DQ.quem.o.find(o=>o[0]===RQ[n]),tem=DQ.tem.o.find(o=>o[0]===RQ[n+1]);
+  $('#painel').innerHTML=`<h3 tabindex="-1">A sua luz hoje</h3>
+<ul class="luzes">${F.map(f=>`<li><svg viewBox="-60 -62 120 124" aria-hidden="true"><use href="#la" transform="scale(${.6+f.v*.17})" opacity="${.55+f.v*.15}"/></svg>${esc(f.nome)}<small>${esc(DQ.grau[f.v])}</small></li>`).join('')}</ul>
+<div class="res"><div><h4>${fortes.length?'Onde o seu chamado já aparece':'O chamado começa com um sim'}</h4>${fortes.length?fortes.map(f=>`<p><b>${esc(f.nome)}.</b> ${esc(f.forte)}</p>`).join(''):'<p>Ninguém começa com todas as lâmpadas acesas. Moisés, Jeremias e Pedro também acharam que não davam conta. Basta uma.</p>'}</div>
+<div><h4>${cres.v===3?'Para manter a luz acesa':'Por onde crescer'}: ${esc(cres.nome.toLowerCase())}</h4><p>${esc(cres.cresce)}</p><p>${esc(cres.ref)}. A história que fala disso é o <button type="button" class="lnk" style="padding:0" data-cap="${cres.cap}">capítulo ${cres.cap+1} da trama</button>.</p></div>
+<div class="passo"><h4>O seu passo desta semana</h4><p>${esc(tem[2])}</p>${tem[0]==='cansado'?'<p>Se o peso estiver grande demais, ligue 188 (CVV), a qualquer hora.</p>':`<p>Comece por aqui: <a href="#g-${esc(gr[0])}">${esc(gr[1])}</a>. Em Sobral, veja <a href="#serv">onde ajudar</a>.</p>`}</div></div>
+<p style="margin-top:20px"><button type="button" class="lnk" data-refaz>Refazer e apagar minhas respostas</button></p>`;
+  if(foco){$('#descobrir').scrollIntoView();$('#painel h3').focus({preventScroll:true})}
+}
+$('#painel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!DQ)return;const i=+$('#painel').dataset.i,tot=DQ.frutos.length+2;
+  if(b.dataset.r!==undefined){RQ[i]=b.dataset.r;guardaQ();i+1<tot?pergunta(i+1,true):resultado(true)}
+  else if('volta' in b.dataset)pergunta(i-1,true);
+  else if('refaz' in b.dataset){RQ=[];guardaQ();pergunta(0,true)}
+  else if(b.dataset.cap&&TR)cap(+b.dataset.cap,true);
+});
+function descobrir(d){
+  DQ=d;try{RQ=JSON.parse(localStorage.getItem(CQ))||[]}catch(e){}
+  const n=d.frutos.length,ok=Array.isArray(RQ)&&RQ.every((v,i)=>i<n?/^[0-3]$/.test(v):(i===n?d.quem:d.tem).o.some(o=>o[0]===v));
+  if(!ok)RQ=[];RQ.length===n+2?resultado():pergunta(RQ.length);
+}
+
+/* ── Sobral, Ceará e Brasil ── */
+let SV=null;
+const tel=t=>t?`<a href="tel:${t.length>4?'+55':''}${t.replace(/\D/g,'')}">${esc(t)}</a>`:'';
+function terra(d){
+  SV=d.servicos;const fo=f=>'<small>Fonte: '+f.map(x=>`<a href="${url(x.u)}">${esc(x.t)}</a>`).join('; ')+'</small>';
+  if(new Date()<=new Date(d.agora.ate+'T23:59:59-03:00')){$('#agora').hidden=false;$('#agora').innerHTML=`<b>${esc(d.agora.t)}</b><p>${esc(d.agora.d)} <a href="${url(d.agora.u)}">Ver a notícia</a></p>`}
+  $('#niveis').innerHTML=d.niveis.map(n=>`<section class="nivel" id="t-${esc(n.id)}"><div><h3>${esc(n.nome)}</h3><p>${esc(n.resumo)}</p></div><ul>${n.itens.map(i=>`<li><h4>${esc(i.t)}</h4><p>${esc(i.d)}</p>${fo(i.f)}<p class="faz"><b>Nesta semana:</b> ${esc(i.h)}${i.p?` <a href="#p-${esc(i.p)}">Ver o problema</a>`:''}</p></li>`).join('')}</ul></section>`).join('');
+  $('#compara').innerHTML=d.compara.map(barra).join('');$('#faltam').textContent=d.faltam;
+  $('#passos').innerHTML=d.passos.map(p=>`<li><b>${esc(p[0])}</b><small>${esc(p[1])}</small><p>${esc(p[2])}</p></li>`).join('');
+  $('#serv').innerHTML=SV.map((s,i)=>`<li id="s-${i}"><b>${esc(s.n)}</b><p>${esc(s.d)}</p>${s.l.length?`<table>${s.l.map(l=>`<tr><td>${esc(l[0])}<br><span style="color:#5b4a52">${esc(l[1])}</span></td><td>${tel(l[2])}</td></tr>`).join('')}</table>`:''}<small><a href="${url(s.u)}">Conferir na fonte</a></small></li>`).join('');
+  ligar();
+}
+
+/* ── pessoas a proteger, ligadas aos problemas nos dois sentidos ── */
+let PR=null,GR=null,fp='';
+const FIG={idosos:'<path d="M35 55V28" stroke="#14204a" stroke-width="2.500" stroke-linecap="round"/><use href="#mu" transform="translate(18 55) scale(.52)"/>',jovens:'<use href="#cr" transform="translate(12 55) scale(.62)"/><use href="#cr" transform="translate(29 55) scale(.8)"/>'};
+const DUPLA={endividados:'ad',semtrabalho:'ad',fome:'cr',atingidos:'mu',sofrimento:'ad',doentes:'mu',violencia:'mu',refugiados:'ad',leitura:'mu',fieis:'ad'};
+const fig=g=>`<svg class="g" viewBox="0 0 44 56" aria-hidden="true"><g fill="#14204a">${FIG[g.id]||`<use href="#${DUPLA[g.id]||'ad'}" transform="translate(15 55) scale(${DUPLA[g.id]==='cr'?.8:.54})"/>`}</g>${FIG[g.id]?'':`<text x="22" y="22" font-size="19">${esc(g.e)}</text>`}</svg>`;
+function grupos(){
+  const l=GR.filter(g=>!fp||g.problemas.includes(fp));
+  $('#grupos').innerHTML=l.map(g=>`<details class="p" id="g-${esc(g.id)}"><summary>${fig(g)}<h3>${esc(g.nome)}</h3><p>Sinais: ${esc(g.sinal)}</p></summary>
+<div class="gcorpo"><div><h4>Como ajudar</h4><ol>${g.faca.map(f=>`<li>${esc(f)}</li>`).join('')}</ol></div><div><h4>O que evitar</h4><p>${esc(g.evite)}</p><h4>Problemas que atingem</h4><p class="liga">${PR?g.problemas.map(i=>PR.find(p=>p.id===i)).filter(Boolean).map(p=>`<a href="#p-${esc(p.id)}">${esc(p.nome)}</a>`).join(''):''}</p></div><p class="aj"><b>Onde pedir ajuda:</b> ${esc(g.ajuda)}${SV?'<br><b>Em Sobral:</b> '+SV.map((s,i)=>s.g.includes(g.id)?`<a href="#s-${i}">${esc(s.n)}</a>`:'').filter(Boolean).join(', '):''}</p></div></details>`).join('');
+}
+function filtros(){$('#quem').innerHTML=[{id:'',nome:'Todos os grupos',e:''},...PR].map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id===fp}">${esc(p.e)} ${esc(p.nome)}</button>`).join('')}
+function ligar(){if(!PR||!GR)return;filtros();grupos();$$('[data-liga]').forEach(x=>{x.innerHTML='<b>Quem proteger aqui:</b> '+GR.filter(g=>g.problemas.includes(x.dataset.liga)).map(g=>`<a href="#g-${esc(g.id)}">${esc(g.nome)}</a>`).join('')})}
+$('#quem').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;fp=b.dataset.p;$$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));grupos()});
+/* os links internos abrem o item antes de rolar até ele */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p-"],a[href^="#g-"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!document.getElementById(id)&&GR){fp='';filtros();grupos()}const d=document.getElementById(id);if(d){e.preventDefault();d.open=true;d.scrollIntoView();$('summary',d).focus({preventScroll:true})}});
+
+/* ── o elo com o Realmetaverso ── */
+$('#eloq').innerHTML=[
+['Quem são','Gente comum que acorda na semana do Chamado dos Soldados. Não têm casta, título nem poder próprio.','Qualquer pessoa que aceita servir, inclusive você.'],
+['De onde vem a luz','A lâmpada só se mantém acesa quando é levada até alguém.','Da fé em Deus e em Jesus Cristo, vivida em atos. Ninguém compra nem vende.'],
+['Contra o que lutam','A Névoa e a Fortaleza, que prendem pela atenção e pelo medo. A cor de cada um está nas atitudes e pode mudar.','Golpe, fome, solidão, mentira. Pessoas se socorrem; crime se denuncia às autoridades.'],
+['O limite','Quem se proclama messias perde o ofício.','Humildade, contas abertas, família por perto e tratamento em dia.'],
+['Como vencem','Com a porta de volta aberta para todos, até para quem errou.','Uma pessoa protegida por vez, começando hoje.']
+].map(x=>`<li><h3>${x[0]}</h3><p><b>Na ficção:</b> ${x[1]}</p><p><b>Na vida real:</b> ${x[2]}</p></li>`).join('');
+
+$('#lista').addEventListener('click',e=>{const b=e.target.closest('[data-abre]');if(b&&T[b.dataset.abre])abre(b.dataset.abre)});
+
+/* ── ensinamentos ── */
+let cor=1,ab=null;const T={};
+function listaEns(){
+  const q=norm($('#busca').value.trim()),so=$('#nlidos').getAttribute('aria-pressed')==='true';
+  const h=E.trilhas.map(t=>{
+    const l=t.textos.filter(x=>(!so||!S['lido-'+x.id])&&(!q||x.q.includes(q)));
+    return l.length?`<section class="tr"><div><h3><span aria-hidden="true">${esc(t.e)}</span> ${esc(t.nome)}</h3><p>${esc(t.nota)}</p></div><ul>${l.map(x=>`<li><button type="button" data-t="${esc(x.id)}"><b>${esc(x.titulo)}</b><span>${esc(x.frase)}</span>${S['lido-'+x.id]?' <em>Lido</em>':''}${x.cuidado.includes('🔴')?'<small>⚠️ Leia o discernimento antes de seguir este vídeo</small>':''}</button></li>`).join('')}</ul></section>`:''}).join('');
+  $('#trilhas').innerHTML=h||'<p>Nenhum ensinamento com esse filtro. Tente outra palavra ou desligue “Só os não lidos”.</p>';
+}
+$('#busca').addEventListener('input',()=>E&&listaEns());
+$('#nlidos').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');E&&listaEns()});
+$('#trilhas').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)abre(b.dataset.t)});
+function abre(id){
+  const x=T[id];ab=id;
+  $('#dlg').innerHTML=`<h2 id="dt">${esc(x.titulo)}</h2><p class="f">${esc(x.fonte)}</p><p class="fr">${esc(x.frase)}</p>
+<h4>O que o vídeo diz</h4><p class="f" style="margin:0 0 10px">Toque num tópico para marcar com a cor escolhida.</p>
+<ul class="tops">${x.topicos.map((t,i)=>`<li><button type="button" data-i="${i}" class="m${S['m-'+id+'-'+i]||0}"><span aria-hidden="true">${esc(t.e)}</span><span><b>${esc(t.t)}:</b> ${esc(t.d)}${t.m?`<small>${esc(t.m)}</small>`:''}</span></button></li>`).join('')}</ul>
+<div class="cx c"><h4>Com discernimento</h4><p>${esc(x.cuidado)}</p></div><div class="cx a"><h4>Faça hoje</h4><p>${esc(x.acao)}</p></div>
+${(x.extras||[]).map(s=>`<div class="cx"><h4>${esc(s.h)}</h4><ul>${s.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
+<label class="lido"><input type="checkbox" id="lido"${S['lido-'+id]?' checked':''}>Já li este ensinamento</label>`;
+  const d=$('#leitor');if(!d.open)d.showModal();d.scrollTop=0;
+}
+$('#dlg').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const k='m-'+ab+'-'+b.dataset.i,v=S[k]===cor?0:cor;poe(k,v);b.className='m'+v});
+$('#dlg').addEventListener('change',e=>{if(e.target.id==='lido'){poe('lido-'+ab,e.target.checked?1:0);listaEns()}});
+$('.barra').addEventListener('click',e=>{const b=e.target.closest('[data-cor]');if(b){cor=+b.dataset.cor;$$('[data-cor]').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+const letra=d=>{const f=Math.min(1.5,Math.max(.9,(S.fs||1)+d));poe('fs',+f.toFixed(1));$('#dlg').style.setProperty('--fs',S.fs)};
+$('#fmenos').addEventListener('click',()=>letra(-.1));$('#fmais').addEventListener('click',()=>letra(.1));
+$('#dlg').style.setProperty('--fs',S.fs||1);
+$('#fechar').addEventListener('click',()=>$('#leitor').close());
+$('#leitor').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+
+/* ── dados: arquivos ao lado da página, para receber novas remessas sem refazer o site ── */
+const pega=f=>fetch(f).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const falha=q=>()=>{$(q).innerHTML='<p style="padding:20px 0">Esta parte não carregou. Recarregue a página para tentar de novo.</p>'};
+pega('dados/problemas.json').then(P=>{problemas(P);PR=P;ligar();const h=location.hash;if(h.startsWith('#p-')){const d=document.getElementById(h.slice(1));if(d){d.open=true;d.scrollIntoView()}}}).catch(falha('#lista'));
+pega('dados/ensinos.json').then(d=>{d.trilhas.forEach(t=>t.textos.forEach(x=>{T[x.id]=x;x.q=norm([x.titulo,x.frase,t.nome,...x.topicos.map(y=>y.t+' '+y.d)].join(' '))}));E=d;listaEns()}).catch(falha('#trilhas'));
+pega('dados/trama.json').then(t=>{TR=t;let i=t.caps.findIndex((c,k)=>!S['cap-'+k]);cap(i<0?0:i)}).catch(falha('#cap'));
+pega('dados/pessoas.json').then(g=>{GR=g;ligar()}).catch(falha('#grupos'));
+pega('dados/numeros.json').then(numeros).catch(falha('#cem'));
+pega('dados/descobrir.json').then(descobrir).catch(falha('#painel'));
+pega('dados/terra.json').then(terra).catch(falha('#niveis'));
+pinta();conta();
+}
+</script>
+</body>
+</html>

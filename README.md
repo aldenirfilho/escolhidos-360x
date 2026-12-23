@@ -11,6 +11,13 @@ Guia cristão gratuito para refletir sobre vocação, oração, cuidado, justiç
 - [Dados e cenários](https://aldenirfilho.github.io/escolhidos-360x/#dados) distingue indicadores do Brasil, estimativas globais e hipóteses dos vídeos.
 - [Última remessa](https://aldenirfilho.github.io/escolhidos-360x/#novas) mostra somente as novas leituras. O [catálogo](https://aldenirfilho.github.io/escolhidos-360x/#fontes) explica duplicatas e pendências.
 
+## Descubra o seu chamado
+
+- [Os escolhidos e os problemas a enfrentar](https://aldenirfilho.github.io/escolhidos-360x/chamado/) reúne nove perguntas de reflexão, a história “A vigília das sete lâmpadas” (proposta, ainda fora do cânone do Realmetaverso), problemas do nosso tempo, pessoas a proteger, serviços de Sobral e 100 resumos.
+- A pasta `chamado/` é independente: `index.html`, `dados/*.json` e `fontes/`. As respostas e marcas ficam só no navegador.
+- Telefones e endereços vieram das fontes citadas em 23/12/2026. Confira por ligação e atualize `dados/terra.json`.
+- Seis resumos ficaram fora da versão pública por citarem acusações a pessoas nomeadas ou outras religiões.
+
 ## Acrescentar uma nova leitura
 
 1. Leia o PDF e confira se o título ou a transcrição já estão no acervo. Compare também o conteúdo de versões com nomes diferentes. Registre lacunas ou atribuições incertas.
