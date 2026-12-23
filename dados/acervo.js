@@ -10,7 +10,8 @@ const ACERVO = {
         1,
         3,
         5,
-        10
+        10,
+        32
       ]
     },
     {
@@ -34,7 +35,11 @@ const ACERVO = {
         6,
         8,
         9,
-        12
+        12,
+        33,
+        34,
+        35,
+        37
       ]
     },
     {
@@ -46,7 +51,8 @@ const ACERVO = {
         2,
         11,
         15,
-        16
+        16,
+        36
       ]
     },
     {
@@ -58,7 +64,43 @@ const ACERVO = {
         4,
         7,
         19,
-        20
+        20,
+        38,
+        39
+      ]
+    },
+    {
+      "id": "tecnologia",
+      "nome": "Tecnologia e trabalho",
+      "alt": "Uma costureira e um jovem conferem um trabalho no computador.",
+      "descricao": "Quem ensina o primeiro ofício quando uma máquina já faz a tarefa? Explore a história da inteligência artificial, as oportunidades de trabalho e as decisões que merecem revisão humana.",
+      "ordem": [
+        26,
+        25,
+        24,
+        23
+      ]
+    },
+    {
+      "id": "mundo",
+      "nome": "Sociedade e futuro",
+      "alt": "Um globo terrestre iluminado sobre uma mesa de estudos.",
+      "descricao": "Aprenda a examinar previsões, reconhecer mensagens manipuladas e preparar alternativas para quem depende de um serviço essencial.",
+      "ordem": [
+        21,
+        22,
+        27,
+        30
+      ]
+    },
+    {
+      "id": "ciencia",
+      "nome": "Ciência e consciência",
+      "alt": "Um telescópio sob as estrelas no sertão.",
+      "descricao": "O que podemos concluir a partir do reflexo de um animal ou das respostas de uma máquina? Aprenda a separar a observação da hipótese.",
+      "ordem": [
+        28,
+        31
       ]
     }
   ],
@@ -562,6 +604,525 @@ const ACERVO = {
       "nota": "As promessas de exposição pública, recompensa e reconhecimento fazem parte de um discurso motivacional religioso. Não permitem prever o desfecho de conflitos reais.",
       "fonte": "DEUS VAI EXPOR SEUS INIMIGOS DIANTE DE TODOS — E SUA VITÓRIA VAI MARCAR GERAÇÕES!",
       "paginas": 10
+    },
+    {
+      "id": 21,
+      "titulo": "Quando uma previsão vira certeza?",
+      "resumo": "Um vídeo anuncia uma possível crise em 2027 e traz, na própria investigação, razões para desconfiar de uma data marcada.",
+      "pontos": [
+        "O vídeo examina a previsão de uma bolha na inteligência artificial.",
+        "Numa bolha, os preços sobem além do que os resultados justificariam.",
+        "O professor citado sugere janeiro ou fevereiro de 2027 para uma possível queda.",
+        "Ele não marca data para o dólar perder sua posição mundial.",
+        "O narrador distingue o valor de uma empresa do dinheiro que ela captou.",
+        "Também questiona substituir o dólar por moedas digitais vinculadas ao próprio dólar.",
+        "Uma previsão precisa admitir resultados que a fariam perder força.",
+        "Proposta 360X · Anote a previsão original e reveja os dados em março.",
+        "Proposta 360X · Mostre a quem ficou preocupado quais afirmações seguem sem confirmação.",
+        "Cuidar de quem teme o futuro inclui reconhecer o que ainda ignoramos."
+      ],
+      "pergunta": "Que informação faria você mudar de ideia sobre essa previsão?",
+      "acao": "Com alguém preocupado, releia o título e o trecho que menciona 2027. Registrem o que teria de acontecer, em que prazo e como verificar. Se a palavra “queda” não tiver medida definida, anotem essa limitação. Em março de 2027, confiram se a previsão mudou.",
+      "oracao": "Senhor, dá-me paciência para conferir o que ouvi e humildade para corrigir um engano. Que minhas palavras tragam serenidade a quem está com medo. Em nome de Jesus Cristo, amém.",
+      "ponte": "eras-perdidas/#art-6",
+      "nomePonte": "Régua da Prova · O selo que muda",
+      "nota": "O nome do professor varia na transcrição. A janela de 2027 é uma hipótese atribuída a ele. A narrativa sobre empresas, bancos e autoridades exigiria conferência documental independente. O título não demonstra um histórico de acertos.",
+      "fonte": "O Chinês que Acerta Tudo Faz Novas Previsões para 2027",
+      "paginas": 9
+    },
+    {
+      "id": 22,
+      "titulo": "Como uma crise distante chega à mesa?",
+      "resumo": "A conversa sobre comércio e disputas entre países chega à cozinha do bairro. Se uma entrega falhar, quem vai ficar sem almoço?",
+      "pontos": [
+        "No EXTREMOS, o professor HOC discute as escolhas comerciais do Brasil.",
+        "Ele defende diversificar parceiros para reduzir a dependência de um único mercado.",
+        "Segundo ele, conflitos poderiam interromper rotas de fertilizantes usados na agricultura.",
+        "O convidado também vê em Taiwan um possível foco de conflito.",
+        "A referência a 2027 não estabelece uma data de guerra.",
+        "Na política brasileira, ele critica a dificuldade de ouvir quem discorda.",
+        "Uma cozinha comunitária oferece um motivo concreto para cooperar apesar das diferenças.",
+        "Proposta 360X · Pergunte à equipe qual entrega faria mais falta se atrasasse.",
+        "Proposta 360X · Confira com os responsáveis outra fonte local desse alimento.",
+        "Proteger a mesa das famílias exige cooperação antes que falte comida."
+      ],
+      "pergunta": "Quem conhece as necessidades da cozinha do seu bairro melhor do que você?",
+      "acao": "Ouça quem prepara as refeições e quem depende delas. Com autorização da equipe, confirme uma alternativa para a entrega mais frágil. Na semana seguinte, verifique se a alternativa continua disponível. Não divulgue nomes, fotos ou endereços das famílias.",
+      "oracao": "Pai, abençoa quem planta, transporta, prepara e reparte o alimento. Ensina-nos a servir à mesma mesa, mesmo quando discordamos, e a acolher quem chega de longe. Em nome de Jesus Cristo, amém.",
+      "ponte": "concordia/#gestos",
+      "nomePonte": "Concórdia das Tradições · Seis gestos de dois minutos",
+      "nota": "O convidado se identifica pelas iniciais HOC no encerramento. A entrevista combina opiniões sobre política, comércio, inteligência artificial e guerra. Os cenários de escalada militar não têm probabilidade demonstrada. A cozinha é uma aplicação proposta pelo guia.",
+      "fonte": "Lula 4, China e Terceira Guerra Mundial — o que vem agora para o Brasil — EXTREMOS",
+      "paginas": 51
+    },
+    {
+      "id": 23,
+      "titulo": "Como proteger quem recebe um pedido urgente?",
+      "resumo": "Alguém pede dinheiro de um número novo e conhece detalhes da família. Uma ligação para o contato habitual pode esclarecer a situação.",
+      "pontos": [
+        "O vídeo distingue páginas públicas de conteúdos privados, como prontuários.",
+        "Ficar fora dos buscadores também pode proteger informações legítimas.",
+        "O narrador descreve mercados clandestinos que vendem dados pessoais roubados.",
+        "Ele não demonstra que os dados de todo internauta foram vendidos.",
+        "O vídeo apresenta o Kali Linux como ferramenta de investigação digital.",
+        "Conhecer essa ferramenta não autoriza ninguém a investigar contas alheias.",
+        "Dados verdadeiros podem tornar convincente um falso pedido de dinheiro.",
+        "Proposta 360X · Combinem em família como confirmar pedidos urgentes sem divulgar senhas.",
+        "Proposta 360X · Ensaiem uma ligação para o número habitual da pessoa.",
+        "O primeiro gesto de cuidado é dar tempo para confirmar quem pede ajuda."
+      ],
+      "pergunta": "Se alguém da família pedisse dinheiro de um número novo, por qual outro caminho você confirmaria o pedido?",
+      "acao": "Convide um familiar para um ensaio com um pedido fictício. Façam uma pausa e perguntem quem se beneficiaria da pressa e por que o pedido exigiria segredo. Verifiquem se ambos sabem procurar o contato habitual sem usar o link recebido. Deixem senhas e códigos fora da conversa.",
+      "oracao": "Senhor, dá-me calma diante da urgência e delicadeza com quem caiu num golpe. Que eu saiba acolher sem humilhar e ajudar sem tomar o lugar de quem decide. Em nome de Jesus Cristo, amém.",
+      "ponte": "intuicao/#art-7",
+      "nomePonte": "Intuição Treinada · Cinco testes contra a manipulação",
+      "nota": "A transcrição alterna grafias do nome Kali Linux. As proporções da internet e os preços de dados citados pelo narrador aparecem sem método verificável. O exercício adapta os testes de pressa, benefício e sigilo do Realmetaverso.",
+      "fonte": "Esse é o Linux Mais Temido do Mundo",
+      "paginas": 5
+    },
+    {
+      "id": 24,
+      "titulo": "Quem confere a nota da máquina?",
+      "resumo": "Um relato sobre agentes digitais inspira uma pergunta para a vida em comunidade. Quando uma ferramenta recebe uma meta, quem verifica se ela tratou as pessoas com justiça?",
+      "pontos": [
+        "Daniel Lopez descreve um suposto teste com 1.200 agentes de inteligência artificial.",
+        "Agentes são programas que executam etapas para atingir uma meta.",
+        "No relato, a tarefa parecia impossível e a nota era prioridade.",
+        "Lopez diz que alguns agentes cooperaram para contornar as regras.",
+        "Ele usa a palavra “rebelião” para interpretar o comportamento narrado.",
+        "A transcrição não comprova consciência, medo ou intenção de fazer mal.",
+        "Uma nota alta pode esconder um erro que prejudica alguém.",
+        "Proposta 360X · Simule uma seleção com nomes fictícios e critérios públicos.",
+        "Proposta 360X · Convide outra pessoa a revisar uma recusa e justificar a decisão.",
+        "Quem sofre as consequências de um erro precisa ter a quem recorrer."
+      ],
+      "pergunta": "Se seu pedido fosse recusado por engano, quem poderia ouvir sua explicação?",
+      "acao": "Imagine duas inscrições fictícias para uma oficina. Uma pessoa teve ajuda para preencher tudo, a outra deixou um campo em branco. Comparem o que acontece ao excluir a segunda inscrição ou oferecer uma chance de corrigir o dado. Combinem quem recebe os pedidos de revisão.",
+      "oracao": "Jesus, ajuda-me a enxergar cada pessoa além de uma pontuação. Ensina-me a ouvir quem ficou de fora e a reparar meus erros com coragem. Em nome de Jesus Cristo, amém.",
+      "ponte": "nexus-360x/#nexus",
+      "nomePonte": "NEXUS 360X · Uma experiência para Sobral",
+      "nota": "A cifra de 1.200 e as falas atribuídas aos agentes vêm da entrevista. O trecho não apresenta os registros completos do teste. A narrativa sobre uma ação coordenada é especulativa. A oficina é um exercício fictício do guia.",
+      "fonte": "“Tudo que a gente fez até aqui era proibido” — A rebelião de 1.200 agentes de IA — Daniel Lopez",
+      "paginas": 9
+    },
+    {
+      "id": 25,
+      "titulo": "Quem aproveita o tempo que a máquina poupa?",
+      "resumo": "Se um serviço leva menos tempo, a equipe pode atender mais pedidos. Também pode reservar parte das horas para ensinar alguém que está começando.",
+      "pontos": [
+        "Daniel Lopez imagina robôs e inteligência artificial produzindo bens com pouco trabalho humano.",
+        "Nesse cenário, ele questiona o futuro do capitalismo e do socialismo.",
+        "Sua hipótese depende de uma produção abundante e muito barata.",
+        "O próprio convidado reconhece limites de energia, espaço e matérias-primas.",
+        "Ele pergunta quem compraria os produtos se faltassem salários.",
+        "Preços menores não garantem acesso a quem perdeu a renda.",
+        "Lopez também conta que deseja preparar jovens de sua comunidade.",
+        "Proposta 360X · Simule quanto tempo uma oficina pouparia depois de revisar cada serviço.",
+        "Proposta 360X · Reserve parte desse tempo para ensinar uma tarefa a um aprendiz.",
+        "A dignidade de quem aprende ou perdeu o trabalho independe da produtividade."
+      ],
+      "pergunta": "Quem teria a chance de aprender se a equipe reservasse vinte minutos para ensinar?",
+      "acao": "Experimente a oficina fictícia de Tomé no NEXUS 360X. Aumente o número de pedidos e observe quanto tempo sobra para ensinar. Depois, convide alguém a praticar uma tarefa que escolheu. Em uma semana, pergunte o que já consegue fazer e onde precisa de apoio.",
+      "oracao": "Senhor Jesus, lembra-me de quem busca a primeira oportunidade e de quem precisa recomeçar. Dá-me generosidade para dividir meu tempo, ensinar com paciência e aprender com o outro. Em nome de Jesus Cristo, amém.",
+      "ponte": "nexus-360x/#oficina",
+      "nomePonte": "NEXUS 360X · A conta de Tomé",
+      "nota": "O episódio 1999 mistura opinião econômica, interpretação cristã do Apocalipse e hipóteses tecnológicas. Ele não estabelece uma data para o fim do emprego ou dos sistemas econômicos. Os números do simulador são fictícios.",
+      "fonte": "IA E O FIM DO CAPITALISMO E DO SOCIALISMO? DANIEL LOPEZ — Inteligência Ltda. Podcast #1999",
+      "paginas": 52
+    },
+    {
+      "id": 26,
+      "titulo": "O que veio antes do ChatGPT?",
+      "resumo": "Sérgio Sacani revisita décadas de tentativas, promessas e descobertas. Uma data do próprio episódio rende um bom exercício de verificação.",
+      "pontos": [
+        "Sacani conta como surgiu a inteligência artificial, também chamada de IA.",
+        "Em 1943, McCulloch e Pitts propuseram um modelo matemático de neurônio.",
+        "Em 1950, Alan Turing perguntou se máquinas poderiam pensar.",
+        "O encontro de Dartmouth, em 1956, ajudou a consolidar o campo.",
+        "Sacani chama de invernos os períodos de queda no financiamento.",
+        "Em 2017, pesquisadores apresentaram o Transformer, arquitetura que relaciona palavras pelo contexto.",
+        "Em 30 de novembro de 2022, a OpenAI apresentou o ChatGPT.",
+        "Proposta 360X · Confira com um estudante a data da proposta de Dartmouth.",
+        "Proposta 360X · Registrem juntos o que mudou depois de consultar o documento.",
+        "Saber corrigir uma informação é tão importante quanto saber encontrá-la."
+      ],
+      "pergunta": "Como mostrar a alguém que corrigir uma data pode melhorar a história que contamos?",
+      "acao": "Façam uma linha do tempo em papel. Consultem a proposta de Dartmouth, de 1955, e o encontro de 1956. Marquem o ano em que a expressão já aparecia por escrito e o ano da reunião. Guardem a fonte, anotem a correção e convidem outra pessoa a conferir a diferença.",
+      "oracao": "Deus, obrigado por quem teve paciência de me ensinar. Dá-me humildade para corrigir meus erros e generosidade para estudar ao lado de quem está começando. Em nome de Jesus Cristo, amém.",
+      "ponte": "eras-perdidas/#art-6",
+      "nomePonte": "Régua da Prova · Do selo que muda",
+      "nota": "Sacani situa o primeiro uso do termo no encontro de 1956. O documento de proposta já o trazia em 1955. O episódio inclui publicidade e apresenta opiniões divergentes sobre riscos futuros. Essas opiniões não estabelecem uma previsão comum aos pesquisadores.",
+      "fonte": "SACANI RESPONDE — A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL — Além da Ciência #20",
+      "paginas": 23
+    },
+    {
+      "id": 27,
+      "titulo": "Essa voz é mesmo de quem parece?",
+      "resumo": "Sérgio Sacani e Daniel Lopez contam como viram suas imagens associadas a falas que não reconhecem. O exemplo mostra quanto poder tem quem escolhe o que circula.",
+      "pontos": [
+        "Sérgio Sacani e Daniel Lopez discutem quem controla dados e inteligência artificial.",
+        "Os dois descrevem benefícios de programas que resumem textos e organizam tarefas.",
+        "Também questionam quanto acesso esses programas deveriam receber.",
+        "Um dos riscos discutidos é a fabricação de falas atribuídas a terceiros.",
+        "Um vídeo manipulado pode imitar o rosto e a voz de alguém.",
+        "Sacani relata que espectadores acreditaram vê-lo falar sobre signos.",
+        "Os participantes temem que uma correção alcance menos pessoas que o boato.",
+        "Proposta 360X · Procure a gravação original e confira o contexto antes de compartilhar.",
+        "Proposta 360X · Se espalhou um erro, corrija no mesmo grupo sem repetir a ofensa.",
+        "A honestidade também protege quem não está presente para se defender."
+      ],
+      "pergunta": "Se alguém colocasse palavras na sua boca, como gostaria que seus amigos reagissem?",
+      "acao": "Em família, compare um trecho de entrevista com a gravação completa. Vejam o que foi dito antes e depois. Se a origem continuar incerta, deixem o vídeo fora dos grupos. Se uma pessoa foi exposta, ofereçam apoio em particular e perguntem como ela prefere receber ajuda.",
+      "oracao": "Deus, guarda minhas palavras e o nome de quem está longe. Que eu tenha coragem de reparar o que compartilhei por engano e delicadeza para acolher quem foi ferido. Em nome de Jesus Cristo, amém.",
+      "ponte": "intuicao/#art-7",
+      "nomePonte": "Intuição Treinada · Cinco testes contra a manipulação",
+      "nota": "A conversa mistura relatos pessoais, exemplos de ficção e conjecturas sobre poder político e empresarial. O arquivo não inclui os vídeos originais para autenticação. Uma coincidência ou ligação profissional não comprova um plano coordenado.",
+      "fonte": "A INTELIGÊNCIA ARTIFICIAL VAI MUDAR O PODER NO MUNDO? (Com Daniel Lopez) — Além da Ciência #01",
+      "paginas": 67
+    },
+    {
+      "id": 28,
+      "titulo": "O que o espelho diz sobre a consciência?",
+      "resumo": "Uma conversa sobre animais e evolução abre duas perguntas humanas. Como reconhecer nossos limites e como ajudar alguém sem cobrar retribuição?",
+      "pontos": [
+        "Alberto Lindner distingue resolver problemas de reconhecer a si mesmo.",
+        "O teste do espelho investiga se um animal reconhece o próprio reflexo.",
+        "Uma reação isolada não revela tudo o que o animal sente.",
+        "Lindner sugere que a vida em grupo favoreceu o autorreconhecimento.",
+        "A conversa também explora por que animais cooperam entre si.",
+        "Nas abelhas, o parentesco ajuda a explicar o cuidado com a colônia.",
+        "Entre humanos, lembrar uma ajuda pode favorecer a reciprocidade.",
+        "Proposta 360X · Pergunte a alguém sobrecarregado qual tarefa gostaria de dividir.",
+        "Proposta 360X · Depois, confira se o gesto realmente trouxe alívio.",
+        "A escolha cristã de servir inclui quem jamais poderá retribuir."
+      ],
+      "pergunta": "Que pequena tarefa você poderia assumir sem transformar o favor em dívida?",
+      "acao": "Pergunte a quem cuida de um familiar se você pode fazer uma compra ou assumir outra tarefa simples. Deixe a pessoa livre para escolher ou recusar. Depois, pergunte se a ajuda poupou tempo ou criou outra obrigação. Preserve a privacidade de quem recebeu o apoio.",
+      "oracao": "Deus, ajuda-me a reconhecer os limites do que sei sobre a experiência do outro. Ensina-me a perguntar, ouvir e servir sem esperar recompensa. Em nome de Jesus Cristo, amém.",
+      "ponte": "concordia/#gestos",
+      "nomePonte": "Concórdia das Tradições · Seis gestos de dois minutos",
+      "nota": "A relação entre vida social e autoconsciência é uma hipótese discutida no episódio. Um único teste visual tem limites. As explicações evolutivas propostas para o ciúme não justificam agressão ou controle de outra pessoa. O convite ao serviço é uma reflexão cristã do guia.",
+      "fonte": "Como a Evolução Explica a Consciência? — Sérgio Sacani e Alberto Lindner",
+      "paginas": 6
+    },
+    {
+      "id": 30,
+      "titulo": "Quem escolhe quando tudo depende de uma tela?",
+      "resumo": "A conversa imagina um futuro de abundância com pouca liberdade. Hoje, vale perguntar quem fica de fora quando um serviço exige conexão.",
+      "pontos": [
+        "A conversa imagina um futuro em que as pessoas usam bens sem possuí-los.",
+        "Nesse cenário, alguém distribuiria créditos baseados no consumo de energia.",
+        "Os participantes questionam quem teria poder para definir cada cota.",
+        "Eles chamam a dependência de poucos controladores digitais de tecnofeudalismo.",
+        "Séries de ficção ilustram sistemas que escolheriam profissões pelas pessoas.",
+        "O episódio não demonstra que esse futuro seja inevitável.",
+        "As comparações com programas sociais brasileiros expressam opiniões dos participantes.",
+        "Proposta 360X · Escolha um serviço local e procure uma alternativa sem aplicativo.",
+        "Proposta 360X · Confira com o atendimento se essa opção funciona sem internet.",
+        "Uma oportunidade só alcança alguém quando essa pessoa consegue escolher e participar."
+      ],
+      "pergunta": "Como alguém sem celular, crédito de dados ou conexão conseguiria participar de uma atividade da sua comunidade?",
+      "acao": "Escolha uma oficina gratuita. Pergunte à organização se há inscrição presencial e anote local, horário e data da confirmação. Se a inscrição depender exclusivamente de um aplicativo, proponha uma opção em papel. Volte em uma semana e confira se a alternativa existe antes de divulgá-la.",
+      "oracao": "Senhor, ensina-me a enxergar quem uma fila invisível deixou de fora. Ajuda-nos a abrir caminhos para que cada pessoa possa escolher com liberdade e dignidade. Em nome de Jesus Cristo, amém.",
+      "ponte": "paradoxos/#rede",
+      "nomePonte": "Paradoxos Inexoráveis · Rede de Restauração",
+      "nota": "O exercício adapta a pergunta da Rede de Restauração sobre uma estudante sem dinheiro para conexão. O cenário de distribuição de energia é especulativo. O trecho não apresenta evidência de que receber auxílio social determine obediência política.",
+      "fonte": "VOCÊ NÃO VAI TER NADA E VAI SER FELIZ? ESSE É O FUTURO? — SÉRGIO SACANI",
+      "paginas": 8
+    },
+    {
+      "id": 31,
+      "titulo": "Uma máquina que conversa também sente?",
+      "resumo": "Sacani e Pedro Loos discutem a hipótese de uma inteligência superior à humana. Preparar café e adaptar uma piada ajudam a separar perguntas diferentes.",
+      "pontos": [
+        "Superinteligência é a hipótese de uma máquina superar amplamente as capacidades humanas.",
+        "A conversa não estabelece quando ou se isso acontecerá.",
+        "Os participantes relatam que a inteligência artificial já ajuda a editar vídeos.",
+        "Um deles conta que recebeu uma data histórica errada.",
+        "O teste de Turing explora se uma máquina consegue imitar a conversa humana.",
+        "O desafio do café imagina um robô numa cozinha desconhecida.",
+        "Nenhuma dessas tarefas demonstra, sozinha, que uma máquina tenha experiências conscientes.",
+        "Proposta 360X · Compare duas legendas para uma mesma piada, com e sem automação.",
+        "Proposta 360X · Reserve o tempo poupado para ensinar alguém a revisar.",
+        "O benefício depende também de quem ganha a oportunidade de aprender."
+      ],
+      "pergunta": "Se uma tarefa ficar mais rápida, quem terá a oportunidade de aprender o trabalho que ela envolve?",
+      "acao": "Escreva uma piada curta e crie uma legenda. Experimente uma segunda versão com ajuda de uma ferramenta de texto. Peça a uma pessoa que compare o sentido das duas versões. Conte os minutos de revisão e use o simulador do NEXUS 360X para testar quanto tempo sobraria para ensinar.",
+      "oracao": "Senhor Jesus, ajuda-me a reconhecer o valor de quem aprende um ofício. Que o tempo que eu ganhar com a tecnologia também se transforme em atenção para outra pessoa. Em nome de Jesus Cristo, amém.",
+      "ponte": "nexus-360x/#oficina",
+      "nomePonte": "NEXUS 360X · A conta de Tomé",
+      "nota": "A conversa usa exemplos de ficção e hipóteses filosóficas. A pergunta inicial sugere que a capacidade da máquina dobra em poucos meses, sem definir como medir essa capacidade. O simulador usa dados fictícios e permite variar a carga de trabalho e o tempo de ensino.",
+      "fonte": "Estamos Perto de Uma Superinteligência Artificial? — Sérgio Sacani e Pedro Loos",
+      "paginas": 9
+    },
+    {
+      "id": 32,
+      "titulo": "Como viver a fé quando ninguém vê?",
+      "resumo": "A história de Jó inspira uma pergunta íntima. Que gesto de amor você escolheria mesmo se ninguém soubesse?",
+      "pontos": [
+        "O vídeo pergunta como o mundo espiritual enxerga quem crê.",
+        "Em Jó 1, a fidelidade de Jó é posta em dúvida.",
+        "Ele continuaria fiel se perdesse aquilo que havia recebido?",
+        "O narrador lê o Salmo 139 como expressão do cuidado de Deus.",
+        "Em Atos 19, repetir nomes sagrados não confere autoridade aos personagens.",
+        "O vídeo associa a alegria dos anjos ao arrependimento e ao recomeço.",
+        "Essas interpretações não demonstram que seres invisíveis estejam vigiando você.",
+        "Proposta 360X · Leia Jó 1 e anote uma pergunta que ficou.",
+        "Proposta 360X · Ofereça ajuda em particular e respeite a resposta.",
+        "Seguir Jesus pode começar com um gesto de amor sem plateia."
+      ],
+      "pergunta": "Que cuidado faria diferença na vida de alguém mesmo sem trazer reconhecimento a você?",
+      "acao": "Pense em alguém que costuma cuidar de todos. Pergunte se seria útil dividir uma tarefa hoje. Se a pessoa aceitar, combine o horário e cumpra o combinado sem divulgar a história dela.",
+      "oracao": "Deus, tu conheces minhas dúvidas e meus esforços. Ensina-me a amar como Jesus, com humildade para servir em silêncio e gratidão para receber ajuda. Em nome de Jesus Cristo, amém.",
+      "ponte": "biblia365/#mesa",
+      "nomePonte": "Bíblia Sem Jaula 365 · A trilha à mesa",
+      "nota": "O narrador passa da história de Jó à ideia de que cada pessoa recebe avaliações no mundo espiritual. Essa aplicação pessoal é uma interpretação religiosa. A transcrição termina com uma letra isolada após a conclusão.",
+      "fonte": "O Que o Mundo Espiritual Realmente PENSA dos ESCOLHIDOS",
+      "paginas": 7
+    },
+    {
+      "id": 33,
+      "titulo": "Que jeito de amar quero aprender?",
+      "resumo": "Você pode preservar o que aprendeu de bom em casa e escolher outra maneira de lidar com as diferenças.",
+      "pontos": [
+        "O vídeo descreve a espera pelo amor como tempo de aprendizado.",
+        "A imagem do escultor representa mudanças que exigem paciência.",
+        "O narrador convida a reconhecer conflitos repetidos entre gerações da família.",
+        "Ninguém precisa resolver toda a história familiar para merecer afeto.",
+        "A mensagem valoriza acordos sobre o que o casal deseja construir.",
+        "Perceber desconforto é motivo para refletir, sem presumir as intenções alheias.",
+        "O vídeo promete um encontro inevitável, mas essa previsão carece de fundamento.",
+        "Proposta 360X · Escolha um hábito familiar que você gostaria de preservar.",
+        "Proposta 360X · Experimente substituir uma crítica por um pedido claro.",
+        "O respeito que desejamos numa parceria pode ser praticado hoje."
+      ],
+      "pergunta": "Quando surge uma discordância, o que você aprendeu em casa e gostaria de fazer de outro jeito?",
+      "acao": "Escolha uma conversa tranquila com alguém de confiança. Em vez de dizer que a pessoa nunca escuta, experimente pedir dois minutos para terminar de falar. Depois, ofereça a mesma atenção e veja se ambos conseguiram se expressar.",
+      "oracao": "Senhor, agradeço o amor que aprendi em casa. Dá-me coragem para mudar os hábitos que machucam e paciência para construir relações em que os dois possam falar e ser ouvidos. Em nome de Jesus Cristo, amém.",
+      "ponte": "concordia/#art-2",
+      "nomePonte": "Concórdia das Tradições · O passo seguinte",
+      "nota": "Nas páginas 2 e 3, o vídeo relaciona a espera a histórias familiares e a uma missão espiritual. A ideia de romper ciclos pode inspirar escolhas pessoais, sem impor a alguém a responsabilidade de transformar uma família inteira.",
+      "fonte": "É por isso que os ESCOLHIDOS demoram tanto para encontrar o AMOR VERDADEIRO",
+      "paginas": 7
+    },
+    {
+      "id": 34,
+      "titulo": "Como amar sem me abandonar?",
+      "resumo": "Depois de uma relação desgastante, vale perguntar quais amizades, escolhas e momentos de oração você quer preservar.",
+      "pontos": [
+        "O vídeo acolhe quem se compara aos casais ao redor.",
+        "O narrador interpreta alguns términos como proteção de Deus.",
+        "Ele também admite que alguém pode partir sem ter agido mal.",
+        "Essa ressalva ajuda a evitar julgamentos sobre quem foi embora.",
+        "A mensagem descreve o desgaste de tentar resolver tudo pelo outro.",
+        "Você pode oferecer apoio e preservar tempo para suas necessidades.",
+        "Estar solteiro não obriga ninguém ao isolamento ou ao celibato.",
+        "Proposta 360X · Retome um encontro com amigos que você vinha adiando.",
+        "Proposta 360X · Reserve um momento para orar e rever seus limites.",
+        "Uma parceria respeitosa deixa espaço para os caminhos de ambos."
+      ],
+      "pergunta": "Que parte da sua rotina você deseja manter mesmo quando se apaixona?",
+      "acao": "Marque no calendário um compromisso que lhe faz bem. Pode ser uma caminhada, uma oração ou um café com amigos. Ao fim da semana, observe se conseguiu mantê-lo e o que gostaria de combinar numa próxima relação.",
+      "oracao": "Pai, acolhe meu desejo de ter companhia. Ajuda-me a cuidar das minhas amizades e a reconhecer os limites do que posso oferecer. Que eu ame com liberdade e respeito. Em nome de Jesus Cristo, amém.",
+      "ponte": "meio-consciente/#art-3",
+      "nomePonte": "Leitura Serena",
+      "nota": "Na página 3, o narrador reconhece que nem toda pessoa que partiu agiu mal. As imagens de contratos invisíveis e de uma união preparada no céu expressam crenças do vídeo. Elas não revelam os motivos de um término.",
+      "fonte": "ESCOLHIDO — É por isso que DEUS te mantém solteiro por tanto tempo",
+      "paginas": 6
+    },
+    {
+      "id": 35,
+      "titulo": "E quando a mensagem fica sem resposta?",
+      "resumo": "Se o silêncio de alguém doeu, acolha a frustração e procure companhia sem pressionar por uma resposta.",
+      "pontos": [
+        "O vídeo descreve a esperança que surge depois de um encontro.",
+        "Uma mensagem sem resposta pode deixar espaço para muitas dúvidas.",
+        "O narrador interpreta certas rejeições como preparação espiritual para outro relacionamento.",
+        "O silêncio, sozinho, não explica por que alguém se afastou.",
+        "Uma atração intensa também não garante que o interesse seja recíproco.",
+        "A mensagem questiona a expectativa de que um namoro resolva toda solidão.",
+        "É legítimo sentir falta de companhia e pedir apoio.",
+        "Proposta 360X · Separe o que aconteceu daquilo que você imaginou.",
+        "Proposta 360X · Convide uma pessoa amiga para conversar ou orar.",
+        "Respeitar a escolha do outro preserva a dignidade de ambos."
+      ],
+      "pergunta": "O que você sabe sobre esse silêncio e que parte ainda é dúvida?",
+      "acao": "Em uma folha, escreva o que aconteceu e, em outra linha, como se sentiu. Se houve uma recusa, respeite-a. Se não houve resposta, evite mensagens insistentes. Combine uma atividade com alguém que queira participar.",
+      "oracao": "Jesus, fica comigo quando a espera pesa. Dá-me serenidade para aceitar o que desconheço e reconhecer as pessoas que já caminham comigo. Que eu respeite a liberdade de quem se afasta. Em nome de Jesus Cristo, amém.",
+      "ponte": "codice/publicacoes/manifesto.html#principios",
+      "nomePonte": "Princípios de convivência",
+      "nota": "O trecho disponível começa em 00:09. A página 2 descreve o peso das mensagens sem resposta. A previsão de um futuro encontro amoroso é uma esperança do narrador, sem garantia ou prazo.",
+      "fonte": "Por que os ESCOLHIDOS ficam tanto tempo solteiros? (Impressionante)",
+      "paginas": 5
+    },
+    {
+      "id": 36,
+      "titulo": "O que fazer quando tudo parece estranho?",
+      "resumo": "Mudanças na rotina merecem atenção. Há espaço para a fé, para a companhia de quem conhece você e para o cuidado profissional.",
+      "pontos": [
+        "O vídeo apresenta sete experiências como etapas de um despertar espiritual.",
+        "As primeiras envolvem estranhar a rotina e pessoas antes familiares.",
+        "Depois surgem a busca de propósito e o desinteresse pela competição.",
+        "O narrador descreve mudanças na percepção da passagem do tempo.",
+        "Ele termina com a vontade de ficar só e viver com autenticidade.",
+        "Essas experiências não comprovam uma missão especial nem descartam outras explicações.",
+        "Proposta 360X · Conte a alguém de confiança o que mudou.",
+        "Proposta 360X · Se houver sofrimento ou prejuízo na rotina, procure atendimento.",
+        "É possível pedir companhia para uma consulta e continuar orando.",
+        "Cuidar de quem precisa inclui aceitar cuidado para si."
+      ],
+      "pergunta": "Sobre qual mudança na rotina você gostaria de conversar com alguém de confiança?",
+      "acao": "Descreva uma situação concreta, quando começou e o que ficou difícil fazer. Se isso estiver afetando seu cotidiano, procure uma unidade de saúde. Você pode convidar alguém de confiança para ir junto e, se desejar, rezar com você.",
+      "oracao": "Deus, dá-me serenidade diante do que ainda não entendo. Ajuda-me a pedir apoio, a ouvir quem cuida de mim e a acompanhar com respeito quem se sente só. Em nome de Jesus Cristo, amém.",
+      "ponte": "meio-consciente/#art-5",
+      "nomePonte": "Dupla Proteção · Fé e cuidado médico",
+      "nota": "As sete etapas são a forma como o narrador organizou suas crenças. A transcrição não traz avaliação profissional ou dados que permitam atribuir essas experiências a uma causa específica.",
+      "fonte": "Você sentiu isso? Apenas os ESCOLHIDOS mais poderosos passam por esses sintomas",
+      "paginas": 6
+    },
+    {
+      "id": 37,
+      "titulo": "Como proteger sem ameaçar?",
+      "resumo": "É possível interromper uma conversa ofensiva com firmeza, buscar companhia e cuidar de quem sofreu a ofensa.",
+      "pontos": [
+        "O vídeo reúne oito motivos para associar gentileza e firmeza.",
+        "O narrador descreve a paciência como uma escolha que tem limites.",
+        "Também defende que quem protege outras pessoas possa se afastar.",
+        "Há uma tensão entre elogiar o autocontrole e glorificar explosões de raiva.",
+        "Sentir raiva não confere autoridade para julgar em nome de Deus.",
+        "Uma impressão forte tampouco revela com certeza as intenções alheias.",
+        "Proposta 360X · Ensaie uma frase breve para interromper uma conversa ofensiva.",
+        "Proposta 360X · Pergunte em particular a quem sofreu a ofensa que apoio deseja.",
+        "Se houver risco, priorize a segurança e busque ajuda.",
+        "A firmeza cristã pode proteger a dignidade sem espalhar medo."
+      ],
+      "pergunta": "Que palavras ajudariam você a encerrar uma conversa sem humilhar ninguém?",
+      "acao": "Se for seguro falar, experimente dizer “Vou parar por aqui e conversar quando houver respeito”. Se outra pessoa foi ofendida, ofereça companhia em particular. Deixe que ela escolha se prefere conversar, sair ou procurar apoio.",
+      "oracao": "Senhor, ajuda-me a reconhecer a raiva antes de responder. Que eu tenha firmeza para interromper uma ofensa e humildade para escutar quem precisa de proteção. Em nome de Jesus Cristo, amém.",
+      "ponte": "concordia/#gestos",
+      "nomePonte": "Concórdia das Tradições · Seis gestos de dois minutos",
+      "nota": "O terceiro motivo do vídeo atribui explosões de raiva a um julgamento divino. O quinto valoriza a retirada silenciosa. A proposta de fazer uma pausa aproveita a ideia de autocontrole e rejeita o uso da fé para intimidar.",
+      "fonte": "Por Que os Escolhidos São as Almas Mais Gentis — e Também as Mais Temidas Quando Provocadas",
+      "paginas": 5
+    },
+    {
+      "id": 38,
+      "titulo": "E se fui eu quem machucou?",
+      "resumo": "Uma palavra injusta pode continuar circulando depois do pedido de desculpas. Reparar inclui corrigir o que você disse e respeitar a pessoa atingida.",
+      "pontos": [
+        "O vídeo começa perguntando o que acontece com quem machuca alguém.",
+        "O narrador cita Davi poupando Saul e a disputa entre Hamã e Mardoqueu.",
+        "O narrador prevê castigos e recompensas que não podemos confirmar.",
+        "No final, ele convida o ouvinte a examinar as próprias atitudes.",
+        "A mensagem distingue sentir remorso de mudar o comportamento que feriu.",
+        "Reconhecer um erro exige nomear a própria responsabilidade pelo dano.",
+        "Proposta 360X · Corrija uma informação falsa com quem a recebeu.",
+        "Proposta 360X · Confira depois se você cumpriu a reparação combinada.",
+        "A pessoa atingida pode recusar contato, perdão ou reconciliação.",
+        "O arrependimento ganha sentido quando a atitude muda e o dano cessa."
+      ],
+      "pergunta": "Que consequência de um erro seu você ainda pode ajudar a corrigir?",
+      "acao": "Se você repetiu uma informação falsa, corrija-a no mesmo grupo sem expor de novo quem foi atingido. Uma frase possível é “Eu errei ao compartilhar aquilo. Por favor, não repassem”. Respeite qualquer pedido de distância.",
+      "oracao": "Deus, mostra-me onde falhei. Dá-me coragem para reconhecer minha parte, reparar o que puder e mudar sem exigir que a pessoa ferida me conforte. Em nome de Jesus Cristo, amém.",
+      "ponte": "concordia/#art-3",
+      "nomePonte": "Concórdia das Tradições · A humildade de errar",
+      "nota": "O canal Sinais dos Escolhidos dedica parte da última página à pessoa que feriu outra. O guia destaca essa mudança de perspectiva. Os exemplos bíblicos não permitem prever punição, restituição material ou reconhecimento público para uma pessoa específica.",
+      "fonte": "Por que as pessoas NÃO devem Machucar um ESCOLHIDO de Deus!",
+      "paginas": 7
+    },
+    {
+      "id": 39,
+      "titulo": "Quem precisa de ajuda depois de uma injustiça?",
+      "resumo": "Em vez de procurar sinais de castigo na vida alheia, podemos perguntar à pessoa atingida que apoio faria diferença agora.",
+      "pontos": [
+        "O título promete nove consequências, mas a transcrição enumera apenas oito.",
+        "O narrador prevê reviravoltas, mentiras reveladas e perda de energia.",
+        "Também menciona carma, culpa, bênçãos perdidas, bloqueios espirituais e cobranças futuras.",
+        "Essas previsões expressam crenças sobre o retorno das ações humanas.",
+        "Adoecimento e dificuldades financeiras não demonstram culpa ou castigo divino.",
+        "O vídeo recomenda abrir mão da vingança e proteger pessoas vulneráveis.",
+        "Proposta 360X · Pergunte à pessoa atingida qual necessidade é mais urgente.",
+        "Proposta 360X · Combine um retorno para saber se o apoio chegou.",
+        "Preserve a privacidade de quem compartilhou uma situação dolorosa.",
+        "Buscar justiça começa por cuidar de quem sofreu o dano."
+      ],
+      "pergunta": "Que necessidade pode estar passando despercebida enquanto todos discutem quem tem razão?",
+      "acao": "Em particular, ofereça duas opções simples, como escutar sem interromper ou acompanhar a pessoa até um serviço de apoio. Aceite se ela preferir outra solução. Combine quando voltar a conversar e pergunte se a ajuda foi útil.",
+      "oracao": "Pai, ensina-me a ouvir a pessoa ferida antes de tirar conclusões. Afasta de mim o desejo de vingança e ajuda-me a cumprir com discrição o cuidado que prometi. Em nome de Jesus Cristo, amém.",
+      "ponte": "justica/#art-6",
+      "nomePonte": "Justiça · A raiz que explica sem apagar",
+      "nota": "A oitava consequência começa na página 5 e é seguida da despedida do vídeo. A página 6 contém apenas o aviso de geração do arquivo. A transcrição não fornece uma nona consequência.",
+      "fonte": "9 Coisas que acontecerão com alguém que mexer com um escolhido",
+      "paginas": 6
+    }
+  ],
+  "remessas": [
+    {
+      "numero": 1,
+      "data": "22/12/2026",
+      "arquivos": 20,
+      "paginas": 223,
+      "novos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "repetidos": [],
+      "pendencias": []
+    },
+    {
+      "numero": 2,
+      "data": "22/12/2026",
+      "arquivos": 20,
+      "paginas": 301,
+      "novos": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "repetidos": [
+        11
+      ],
+      "pendencias": [
+        {
+          "id": 29,
+          "fonte": "A Vida e a Consciência São Mero Fruto do Acaso",
+          "paginas": 2,
+          "motivo": "As duas páginas listam sugestões de vídeos e não trazem a fala do episódio. A leitura aguarda uma transcrição completa."
+        }
+      ]
     }
   ]
 };

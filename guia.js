@@ -31,15 +31,17 @@ let salvo=true,preferencias={};
 try{preferencias=JSON.parse(localStorage.getItem(chave))||{}}catch{salvo=false}
 const ids=key=>new Set((Array.isArray(preferencias[key])?preferencias[key]:[]).filter(id=>L(id)&&Number.isInteger(id)));
 const favoritos=ids('favoritos'),lidos=ids('lidos');
+const chavesEtapas=new Set(missoes.flatMap(m=>m.passos.map((_,i)=>m.id+'-'+i)));
+const etapas=new Set((Array.isArray(preferencias.etapas)?preferencias.etapas:[]).filter(k=>chavesEtapas.has(k)));
 let tamanho=[0,1,2].includes(preferencias.tamanho)?preferencias.tamanho:0;
 let dislexia=!!preferencias.dislexia,escuro=!!preferencias.escuro;
 let ultimo=L(preferencias.ultimo)?.id||null;
-let busca='',filtro='',origem='',avisoTimer,oracaoAtiva;
+let lote=0,busca='',filtro='',origem='',avisoTimer,oracaoAtiva;
 function informar(t){
  $('aviso').textContent=t;clearTimeout(avisoTimer);avisoTimer=setTimeout(()=>$('aviso').textContent='',3500);
 }
 function guardar(){
- try{localStorage.setItem(chave,JSON.stringify({favoritos:[...favoritos],lidos:[...lidos],ultimo,tamanho,dislexia,escuro}));salvo=true}
+ try{localStorage.setItem(chave,JSON.stringify({etapas:[...etapas],favoritos:[...favoritos],lidos:[...lidos],ultimo,tamanho,dislexia,escuro}));salvo=true}
  catch{salvo=false;informar('Armazenamento indisponível. As escolhas valem só nesta aba.')}
 }
 function visual(){
@@ -70,15 +72,22 @@ function inicio(){
  const a=sugestao(),primeira=!ultimo&&!lidos.size;
  return `<section class="hero"><img class="paisagem" fetchpriority="high" src="assets/amanhecer.webp" alt="Um peregrino caminha pela montanha rumo a uma capela ao nascer do sol.">
  <div class="wrap"><div class="chamada">
- <div class="sobretitulo"><span></span>${ico('estrela',15)} GUIA DE ESPIRITUALIDADE</div>
+ <div class="sobretitulo"><span></span>${ico('estrela',15)} FÉ E SERVIÇO AO PRÓXIMO</div>
  <h1>Caminho dos<br><em>Escolhidos</em></h1>
- <p>Leituras cristãs, orações e pequenos gestos para viver a fé com discernimento e amor ao próximo.</p>
- <div class="acoes"><a class="botao ouro" href="#leitura/${a.id}">${ico('livro',21)}${primeira?'Começar a ler':lidos.size===leituras.length?'Reler a jornada':'Continuar leitura'}${ico('seta',18)}</a>
+ <p>Guiados pela fé em Deus e pelo exemplo de Jesus Cristo, aprendemos a proteger o próximo e a abrir oportunidades.</p>
+ <div class="acoes"><a class="botao ouro" href="#${primeira?'missao':'leitura/'+a.id}">${ico('livro',21)}${primeira?'Conhecer a missão':lidos.size===leituras.length?'Reler a jornada':'Continuar leitura'}${ico('seta',18)}</a>
  <button class="botao vidro" data-comando="orar">${ico('sol')}Oração de hoje</button></div>
  </div></div></section>
- <section class="wrap bloco trilhas" id="trilhas"><div class="linhaTitulo"><h2>Trilhas de leitura</h2><a class="mais" href="#biblioteca">Ver biblioteca ${ico('seta',19)}</a></div>
- <div class="capas">${trilhas.map(capa).join('')}</div>
+ <section class="wrap atalhosGuia" aria-label="Percursos do guia">
+ <a href="#historia/1"><span>${ico('livro',23)}</span><div><small>CONTO ILUSTRADO</small><strong>A cadeira vazia</strong></div>${ico('seta',18)}</a>
+ <a href="#desafios"><span>${ico('sol',24)}</span><div><small>OITO DESAFIOS</small><strong>Como posso ajudar?</strong></div>${ico('seta',18)}</a>
+ <a href="#dados"><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V12M11 20V4M18 20V8"/></svg></span><div><small>BRASIL E MUNDO</small><strong>Dados e cenários</strong></div>${ico('seta',18)}</a>
  </section>
+ <section class="wrap bloco trilhas" id="trilhas"><div class="linhaTitulo"><h2>Trilhas de leitura</h2><a class="mais" href="#biblioteca">${leituras.length} leituras ${ico('seta',19)}</a></div>
+ <div class="capas">${trilhas.map(capa).join('')}</div>
+ <div class="novas">${irPara('novas','Ver as '+ACERVO.remessas.at(-1).novos.length+' leituras da última remessa')}</div>
+ </section>
+ ${vitrine()}
  <section class="wrap acolher"><div class="emblema">${ico('estrela',36)}</div><div><h2>O que significa ser escolhido?</h2>
  <p>Aqui, ser escolhido é se sentir chamado a servir. Às vezes, isso começa ao escutar alguém sem pressa, admitir um erro ou aceitar ajuda. Toda pessoa é bem-vinda, inclusive quem está em dúvida.</p>
  <a class="mais" href="#sobre">Conhecer o guia ${ico('seta',17)}</a></div></section>
@@ -106,6 +115,7 @@ function biblioteca(apenas){
  return `<section class="wrap pagina">${voltar('inicio','Início')}
  <h1>${apenas?'Leituras salvas':'Biblioteca'}</h1>
  <p class="sub">${apenas?'Seus marcadores ficam neste navegador.':'Encontre uma leitura pelo assunto, por alguma palavra da mensagem ou pelo título original.'}</p>
+ ${apenas?'':'<div class="filtros" role="group" aria-label="Selecionar remessa"><button data-lote="0" aria-pressed="'+!lote+'">Todas as leituras</button><button data-lote="'+ACERVO.remessas.at(-1).numero+'" aria-pressed="'+!!lote+'">Última remessa</button><a href="#fontes">Fontes e critérios</a></div>'}
  <div class="pesquisa"><label>${ico('busca',22)}<input type="search" id="termo" aria-label="Buscar por palavra ou título" placeholder="Buscar por palavra ou título…" value="${h(busca)}"></label>
  <select id="filtro" aria-label="Filtrar por trilha"><option value="">Todas as trilhas</option>${trilhas.map(t=>`<option value="${t.id}" ${filtro===t.id?'selected':''}>${h(t.nome)}</option>`).join('')}</select>
  </div><div class="contagem"><span id="quantidade" role="status"></span><button id="limpar" data-comando="limpar" hidden>Limpar filtros</button></div><div class="lista" id="encontrados"></div></section>`
@@ -113,6 +123,7 @@ function biblioteca(apenas){
 function buscar(){
  const palavras=normal(busca.trim()).split(/\s+/),apenas=location.hash==='#salvos';
  const achados=leituras.filter(a=>{
+  if(!apenas&&lote&&!ACERVO.remessas.find(r=>r.numero===lote)?.novos.includes(a.id))return false;
   if(apenas&&!favoritos.has(a.id)||filtro&&T(a.id).id!==filtro)return false;
   const s=normal([a.titulo,a.resumo,a.fonte,T(a.id).nome,a.pergunta,a.acao,...a.pontos].join(' '));
   return palavras.every(p=>s.includes(p))
@@ -142,7 +153,7 @@ function rezar(a){
 function leitura(a){
  const t=T(a.id),ord=trilhas.flatMap(t=>t.ordem);
  const seg=L(ord[ord.indexOf(a.id)+1]);ultimo=a.id;guardar();
- let origemLink=origem==='biblioteca'||origem==='salvos'?voltar(origem,origem==='salvos'?'Salvos':'Biblioteca'):voltar('trilha/'+t.id,t.nome);
+ let origemLink=origem.startsWith('cuidar/')&&acaoPorId(origem.split('/')[1])?voltar(origem,'Plano de cuidado'):origem==='dados'?voltar('dados','Dados e cenários'):origem==='biblioteca'||origem==='novas'||origem==='salvos'?voltar(origem,origem==='salvos'?'Salvos':'Biblioteca'):voltar('trilha/'+t.id,t.nome);
  return `<div class="wrap pagina texto"><div class="linhaTitulo">${origemLink}<div class="acoes">${salvar(a.id,true)}<button class="ico" data-comando="imprimir" aria-label="Imprimir leitura" title="Imprimir">${ico('imprimir',21)}</button></div></div>
  <article>
  <div class="rubrica"><a href="#trilha/${t.id}">${h(t.nome)}</a> · LEITURA ${dois(t.ordem.indexOf(a.id)+1)} · 1 MIN</div>
@@ -150,29 +161,32 @@ function leitura(a){
  <img class="leituraImg" src="assets/${t.id}.webp" alt="${h(t.alt)}">
  <ol class="pontos">${a.pontos.map((p,i)=>`<li><span>${dois(i+1)}</span><div>${p.startsWith('Proposta 360X · ')?'<strong>Proposta 360X</strong> · '+h(p.slice('Proposta 360X · '.length)):h(p)}</div></li>`).join('')}</ol>
  <div class="reflexao"><div class="rubrica">PARA REFLETIR</div><h2>${h(a.pergunta)}</h2><h3>Um gesto para hoje</h3><p>${h(a.acao)}</p>
- <div class="ponte">No Realmetaverso &nbsp; ${externo(raiz+a.ponte,a.nomePonte)}</div></div>
+ <div class="ponte">No Realmetaverso &nbsp; ${externo(raiz+a.ponte,a.nomePonte)}</div>
+ ${caminhoDoLeitor(a)}</div>
  ${rezar(a)}
  <details class="fonte"><summary>Texto de origem e notas de leitura</summary>
  <p><b>${h(a.fonte)}</b></p><p>Transcrição em PDF · ${a.paginas} páginas · Registro ${dois(a.id)}</p>
- <p>${h(a.nota)}</p>${apoio(a.id)}<a href="#fontes">Critérios editoriais</a></details>
+ <p>${h(a.nota)}</p>${apoio(a.id)}<div class="referencias">${fontesDe(complementos[a.id])}</div><a href="#fontes">Critérios editoriais</a></details>
  <div class="fim"><button class="botao verde" data-comando="feito" data-id="${a.id}" aria-pressed="${lidos.has(a.id)}">${ico('visto',18)}${lidos.has(a.id)?'Leitura concluída':'Marcar como lida'}</button>
  <a href="#${seg?'leitura/'+seg.id:'trilhas'}" class="mais">${seg?'Próxima leitura':'Ver as trilhas'} ${ico('seta',19)}</a></div>
  </article></div>`
 }
 function editorial(rot){
  const intro=`<p>Escolhidos 360X é um guia gratuito de espiritualidade cristã aberto a todas as pessoas. Usamos a palavra “escolhidos” como um convite a amar, aprender e servir. Ninguém precisa exibir sinais especiais para participar.</p>
+ <h2>O elo com o Realmetaverso</h2><p>Na história <a href="#missao">A cadeira vazia</a>, a parábola do bom samaritano inspira um grupo de Sobral a proteger pessoas e reabrir oportunidades. Conheça os <a href="#desafios">planos de cuidado</a> ou explore os <a href="#dados">dados e cenários</a>. As ilustrações são interpretações artísticas criadas com auxílio de inteligência artificial.</p>
  <h2>Uma leitura de cada vez</h2><p>Comece pelo assunto que faz sentido hoje. Cada capítulo traz dez pontos, uma pergunta, um gesto possível e uma oração escrita para este guia. Você tem liberdade para adaptar a prática ou deixar a oração para outro momento.</p>
- <h2>Um espaço seu</h2><p>Sem conta, publicidade ou rastreadores próprios. Os marcadores, o último capítulo, as leituras concluídas e os ajustes de texto ficam no navegador deste aparelho. Eles não se sincronizam entre aparelhos.</p>
+ <h2>Um espaço seu</h2><p>Sem conta, publicidade ou rastreadores próprios. Os marcadores, o último capítulo, as leituras concluídas, as etapas dos planos e os ajustes de texto ficam no navegador deste aparelho. Eles não se sincronizam entre aparelhos.</p>
  <button class="mais" data-comando="apagar">Apagar minhas escolhas deste navegador</button>`;
  const fontes=`<p>Esta edição reúne ${leituras.length} leituras a partir de ${leituras.reduce((n,a)=>n+a.paginas,0)} páginas de transcrições. A edição de ${edicao} mantém leituras separadas quando os vídeos abordam o mesmo assunto por perspectivas diferentes.</p>
+ ${remessas()}
  <h2>Como lemos as mensagens</h2>
- <p>Os textos fazem uma paráfrase das mensagens religiosas. As notas de cada leitura identificam a transcrição usada, trechos incompletos e limites das afirmações. Os arquivos originais permanecem fora do site.</p>
+ <p>Os textos resumem mensagens religiosas, conversas científicas e comentários sobre economia, tecnologia e política. Cada leitura distingue o relato da fonte e as propostas do guia. Os cenários são hipóteses. As notas de cada leitura identificam a transcrição usada, trechos incompletos e limites das afirmações. Os arquivos originais permanecem fora do site.</p>
  <p>O título de cada vídeo identifica a fonte. Palavras atribuídas a uma pessoa, promessas proféticas e interpretações sobre a saúde precisam de verificação própria. Uma experiência espiritual pode ter significado pessoal sem demonstrar por si só uma causa ou previsão.</p>
  <p>Os trechos marcados como <b>Proposta 360X</b> são sugestões de prática inspiradas no Realmetaverso, um projeto de ficção e reflexão. Orações e exercícios são opcionais e foram escritos para este guia.</p>
- <h2>Leituras de apoio</h2>${apoio()}
- <h2>Índice das transcrições</h2><ol class="catalogo">${leituras.map(a=>`<li><a href="#leitura/${a.id}">${h(a.fonte)}</a> · ${a.paginas} p.</li>`).join('')}</ol>`;
+ <h2>Leituras de apoio</h2>${apoio()}<div class="referencias">${fontesDe(Object.keys(referencias))}</div>
+ <h2>Índice das transcrições</h2><ol class="catalogo">${leituras.map(a=>`<li value="${a.id}"><a href="#leitura/${a.id}">${h(a.fonte)}</a> · ${a.paginas} p.</li>`).join('')}</ol>`;
  const ajuda=`<p>Você pode pedir companhia e procurar atendimento de saúde enquanto mantém sua vida de fé. A oração pode acompanhar esse cuidado.</p>
- <h2>Se houver perigo imediato</h2><p>Em risco imediato de suicídio, não deixe a pessoa sozinha. Procure um serviço de emergência. No Brasil, ligue para o Serviço de Atendimento Móvel de Urgência, <a href="tel:192">SAMU 192</a>.</p>
+ <h2>Se houver perigo imediato</h2><p>No Brasil, diante de violência em curso ou perigo imediato, ligue <a href="tel:190">190</a> para a Polícia Militar. O <a href="tel:100">Disque 100</a> recebe denúncias de violações de direitos humanos.</p><div class="referencias">${fontesDe(['denuncia','urgencia'])}</div><p>Em risco imediato de suicídio, não deixe a pessoa sozinha. Procure um serviço de emergência. No Brasil, ligue para o Serviço de Atendimento Móvel de Urgência, <a href="tel:192">SAMU 192</a>.</p>
  <p>Em caso de aperto súbito e intenso no peito, ligue para o <a href="tel:192">192</a> sem esperar passar.</p>
  <h2>Quando a mensagem pesa</h2><p>Se uma leitura provocar medo, pressa ou vontade de se isolar, faça uma pausa. Converse com alguém de confiança. Se o sofrimento persistir, procure a unidade de saúde da sua região.</p>
  <p>Um caminho no Realmetaverso · ${externo(raiz+'meio-consciente/#art-5','Dupla Proteção')}</p>
@@ -210,10 +224,16 @@ function ir(){
  if(!anterior.startsWith('leitura/'))origem=anterior;
  if(rot==='leitura'&&L(id)){html=leitura(L(id));dest='biblioteca'}
  else if(rot==='trilha'&&trilhas.some(t=>t.id===id)){html=trilha(trilhas.find(t=>t.id===id));dest='trilhas'}
- else if(['biblioteca','salvos'].includes(rot)){
-  if(!anterior.startsWith('leitura/'))busca=filtro='';
-  html=biblioteca(rot==='salvos');dest=rot
+ else if(['biblioteca','salvos','novas'].includes(rot)){
+  if(!anterior.startsWith('leitura/')){busca=filtro='';lote=0}
+  lote=rot==='novas'?ACERVO.remessas.at(-1).numero:0;
+  html=biblioteca(rot==='salvos');dest=rot==='novas'?'biblioteca':rot
  }
+ else if(rot==='missao'){html=missao();dest='missao'}
+ else if(rot==='historia'&&Number.isInteger(+id)&&capitulos[+id-1]){html=cena(+id);dest='missao'}
+ else if(rot==='desafios'){html=desafios();dest='desafios'}
+ else if(rot==='cuidar'&&acaoPorId(id)){html=plano(acaoPorId(id));dest='desafios'}
+ else if(rot==='dados'){html=dadosSociais();dest='desafios'}
  else if(['fontes','sobre','apoio'].includes(rot)){html=editorial(rot);dest=''}
  else{html=inicio();if(rot==='trilhas')dest=rot}
  anterior=hash;
@@ -222,7 +242,7 @@ function ir(){
  document.querySelectorAll('header a:not(.marca)').forEach(a=>{
   if(a.getAttribute('href')==='#'+dest)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- document.title=($('conteudo').querySelector('h1')?.innerText.replace(/\n/g,' ')||'Guia')+' · Escolhidos 360X';
+ document.title=($('conteudo').querySelector('h1')?.innerText.replace(/\s+/g,' ')||'Guia')+' · Escolhidos 360X';
  $('conteudo').focus({preventScroll:true});window.scrollTo(0,0);
  if(rot==='trilhas')$('trilhas').scrollIntoView();
 }
@@ -240,6 +260,11 @@ document.addEventListener('click',async e=>{
   if(a.hash&&a.hash===location.hash&&a.getAttribute('href').startsWith('#')){e.preventDefault();ir()}
   return
  }
+ if(e.target.matches('[data-lote]')){
+  lote=Number(e.target.dataset.lote);
+  anterior=lote?'novas':'biblioteca';history.replaceState(null,'','#'+anterior);
+  document.querySelectorAll('[data-lote]').forEach(el=>el.setAttribute('aria-pressed',el===e.target));buscar();return
+ }
  if(!b){if(!e.target.closest('header'))menu(false);return}
  const id=Number(b.dataset.id);
  switch(b.dataset.comando){
@@ -254,16 +279,16 @@ document.addEventListener('click',async e=>{
   case 'copiar':
    try{await navigator.clipboard.writeText(L(id).oracao);b.textContent='Oração copiada'}
    catch{b.textContent='Selecione a oração para copiar';const sel=window.getSelection();sel.selectAllChildren(b.closest('.prece').querySelector('p'))}break;
-  case 'apagar':abrir('Limpar este aparelho?',`<p>Você apagará os marcadores, as leituras concluídas e os ajustes deste guia no navegador atual.</p><div class="fim"><button class="mais" data-comando="fechar">Cancelar</button><button class="botao verde" data-comando="confirmar">Apagar escolhas</button></div>`);break;
+  case 'apagar':abrir('Limpar este aparelho?',`<p>Você apagará os marcadores, as leituras concluídas, as etapas dos planos e os ajustes deste guia no navegador atual.</p><div class="fim"><button class="mais" data-comando="fechar">Cancelar</button><button class="botao verde" data-comando="confirmar">Apagar escolhas</button></div>`);break;
   case 'confirmar':
-   favoritos.clear();lidos.clear();ultimo=null;dislexia=escuro=false;tamanho=0;
+   favoritos.clear();lidos.clear();etapas.clear();ultimo=null;dislexia=escuro=false;tamanho=0;
    try{localStorage.removeItem(chave)}catch{}visual();$('janela').close();informar('Escolhas apagadas.');break;
   case 'busca':
-   menu(false);busca=filtro='';
+   menu(false);lote=0;busca=filtro='';
    if(location.hash!=='#biblioteca'){location.hash='biblioteca';window.addEventListener('hashchange',()=>$('termo')?.focus(),{once:true})}
-   else{$('termo').value=$('filtro').value='';buscar();$('termo').focus()}break;
+   else{document.querySelector('[data-lote="0"]')?.click();$('termo').value=$('filtro').value='';buscar();$('termo').focus()}break;
   case 'limpar':
-   busca=filtro=$('termo').value=$('filtro').value='';buscar();$('termo').focus();break;
+   document.querySelector('[data-lote="0"]')?.click();busca=filtro=$('termo').value=$('filtro').value='';buscar();$('termo').focus();break;
   case 'salvar':
    trocar(favoritos,id);
    if(location.hash==='#salvos'){buscar();$('termo').focus({preventScroll:true})}

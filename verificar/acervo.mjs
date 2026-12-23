@@ -36,3 +36,38 @@ for (const a of leituras) {
 }
 assert.doesNotMatch(dados,/libfile_|\/Users\/|\/mnt\/|[\w.-]+@[\w.-]+\.[a-z]+/i)
 console.log(trilhas.length+' trilhas, '+leituras.length+' leituras, '+leituras.length*10+' tópicos e '+leituras.reduce((n,a)=>n+a.paginas,0)+' páginas de origem.')
+
+const {remessas}=JSON.parse(dados.trim().replace(/^const ACERVO\s*=\s*/, '').replace(/;$/, ''))
+const material=readFileSync(obter('dados/missao.js'),'utf8')
+const {missoes,capitulos,referencias,complementos}=JSON.parse(material.trim().replace(/^const MISSAO\s*=\s*/, '').replace(/;$/, ''))
+const leitura=id=>leituras.find(a=>a.id===id)
+const caminho=/^[a-z0-9-]+\/(?:[a-z0-9-]+\/)*(?:[a-z0-9-]+\.html)?#[a-z0-9-]+$/
+distintos(remessas,'numero')
+assert.deepEqual(remessas.flatMap(r=>r.novos).sort(crescente),leituras.map(a=>a.id).sort(crescente))
+for(const r of remessas){
+  assert.equal(r.arquivos,r.novos.length+r.repetidos.length+r.pendencias.length)
+  assert.equal(r.paginas,[...r.novos,...r.repetidos].reduce((n,id)=>n+leitura(id).paginas,0)+r.pendencias.reduce((n,p)=>n+p.paginas,0))
+  assert.ok(r.pendencias.every(p=>p.motivo && !leitura(p.id)))
+}
+distintos(missoes,'id')
+for(const m of missoes){
+  assert.match(m.id,/^[a-z]+$/)
+  assert.match(m.elo[0],caminho)
+  assert.equal(m.passos.length,3)
+  assert.ok(m.pessoas && m.hoje && m.amanha && m.ver && m.limite)
+  assert.ok(m.leituras.length && m.leituras.every(leitura))
+  assert.ok(m.fontes.every(k=>Object.hasOwn(referencias,k)))
+}
+for(const cap of capitulos){
+  assert.ok(cap.alt && cap.prece && cap.verso && cap.texto.length)
+  assert.equal(cap.opcoes.length,2)
+  assert.ok(existsSync(obter('assets/'+cap.foto+'.webp')))
+  assert.match(cap.elo[0],caminho)
+  assert.ok(missoes.some(m=>m.id===cap.missao))
+}
+for(const [id,refs] of Object.entries(complementos)){
+  assert.ok(leitura(+id) && refs.every(k=>Object.hasOwn(referencias,k)))
+}
+for(const [,url] of Object.values(referencias)) assert.equal(new URL(url).protocol,'https:')
+assert.doesNotMatch(material,/libfile_|\/Users\/|\/mnt\/|[\w.-]+@[\w.-]+\.[a-z]+/i)
+console.log(remessas.length+' remessas, '+capitulos.length+' capítulos, '+missoes.length+' planos e '+Object.keys(referencias).length+' referências complementares.')
