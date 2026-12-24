@@ -13,7 +13,7 @@ Guia cristão gratuito para refletir sobre vocação, oração, cuidado, justiç
 
 ## Descubra o seu chamado
 
-- [Os escolhidos e os problemas a enfrentar](https://aldenirfilho.github.io/escolhidos-360x/chamado/) reúne nove perguntas de reflexão, a história “A vigília das sete lâmpadas” (proposta, ainda fora do cânone do Realmetaverso), problemas do nosso tempo, pessoas a proteger, serviços de Sobral e 109 resumos.
+- [Os escolhidos e os problemas a enfrentar](https://aldenirfilho.github.io/escolhidos-360x/chamado/) reúne nove perguntas de reflexão, a história “A vigília das sete lâmpadas” (proposta, ainda fora do cânone do Realmetaverso), problemas do nosso tempo, pessoas a proteger, serviços de Sobral e 115 resumos.
 - A pasta `chamado/` é independente: `index.html`, `dados/*.json` e `fontes/`. As respostas e marcas ficam só no navegador.
 - Telefones e endereços vieram das fontes citadas em 23/12/2026. Confira por ligação e atualize `dados/terra.json`.
 - Seis resumos ficaram fora da versão pública por citarem acusações a pessoas nomeadas ou outras religiões.
